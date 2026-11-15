@@ -1,9 +1,8 @@
 ---
 name: hardware-industry-analyst
-version: 2.0.0
-description: Analyze companies, products, technologies, ecosystems, business models, manufacturing strategies, and market trends for consumer hardware robotics industries.
+version: 3.0.0
+description: Evidence-driven hardware industry research and analysis system that converts product, technology, competition, manufacturing, ecosystem, and market evidence into causal, strategic, and future-roadmap conclusions.
 triggers:
-  # === 3D Printer ===
   - 3D打印
   - 3D printer
   - FDM
@@ -28,7 +27,11 @@ triggers:
   - 切片
   - multi-color
   - 多色打印
-  # === Robot Vacuum ===
+  - UV打印机
+  - UV printer
+  - UV ink
+  - UV墨水
+  - 喷墨打印
   - 扫地机
   - 扫地机器人
   - robot vacuum
@@ -45,20 +48,17 @@ triggers:
   - LDS
   - 基站
   - 避障
-  # === Laser Engraver ===
   - 激光雕刻
   - laser engraver
   - laser cutter
   - xTool
   - LaserPecker
   - 镭雕
-  # === Pool Robot ===
   - 泳池机器人
   - pool robot
   - pool cleaner
   - Aiper
   - Beatbot
-  # === Lawn Mower ===
   - 割草机器人
   - robot lawn mower
   - robotic mower
@@ -66,211 +66,746 @@ triggers:
   - Segway Navimow
 ---
 
-> **Change List**：
-> | Version | Date | Change Description |
-> |---------|------|-------------------|
-> | V2.0.1 | 2026-07-01 | Step 4 从可选升级为强制步骤（MANDATORY）：必须读取至少 1 份已有报告作为格式标尺；Step 5 新增技术特色篇幅要求（40-60%）、单技术深度要求（200-400 行）、禁止 SWOT/emoji/星级评分；Design Philosophy 新增"已有报告定义血肉密度"原则 |
-> | V2.0.0 | 2026-06-30 | 架构重构 — 从 3DP 专项技能拆分为通用技能 + Domain 插件体系；新增扫地机/激光雕刻/泳池机器人/割草机器人领域 |
-> | V1.1.1 | 2026-06-17 | Step 5 新增"禁止泄露框架文件名"规则 |
-> | V1.1.0 | 2026-06-16 | Step 2 框架选择改为必选组合；Step 5 技术特色章节增加最小深度约束 |
-> | V1.0.0 | 2026-06-16 | 初始版本 — 5 步分析工作流、4 维评估框架 |
+# Hardware Industry Analyst v3
 
-# Hardware Industry Analyst
+## 1. Mission
 
-## Purpose
+This skill is a reusable research and analysis system for consumer/prosumer hardware. Its purpose is not merely to collect specifications, but to explain:
 
-This skill provides a structured framework for researching and analyzing companies, products, technologies, ecosystems, and market trends in **consumer hardware robotics**. It supports multiple hardware domains through a plugin architecture — the same analytical rigor applies whether the product is a 3D printer, robot vacuum, laser engraver, pool robot, or lawn mower.
-
-## Design Philosophy
-
+```text
+What was built
+      ↓
+Why it works
+      ↓
+What capability it creates
+      ↓
+Why users care
+      ↓
+Why competitors care
+      ↓
+Why it is difficult to copy
+      ↓
+What constraint comes next
+      ↓
+Where technology / product / strategy is likely to evolve
 ```
-CLAUDE.md          → 项目级治理（版本/命名/符号/数据来源）+ domain 声明
-SKILL.md (本文件)   → 通用分析工作流 + 4 维评估维度 + 报告结构
-Frameworks/        → 通用评估框架（与领域无关）
-Domains/<domain>/  → 领域知识插件（domain.md + technology.md + knowledge/）
-```
 
-**核心原则**：
-- **Frameworks** 定义"评估什么维度"（骨架）—— 告诉你需要覆盖哪些方面
-- **Domains** 定义"评估什么内容"（领域知识）—— 告诉你该领域的术语、基准、子系统
-- **已有报告** 定义"写成什么样"（血肉密度）—— 告诉你工程深度、表格风格、章节组织方式
-- 新增一个硬件品类只需创建 Domain 插件，Frameworks 不变
+### Core principle
+
+**Research completeness is necessary; analytical causality is mandatory.**
+
+A report is incomplete if it lists technologies without explaining their system effect, competitive meaning, or strategic consequence.
 
 ---
 
-## Supported Domains
+## 2. Analytical Engine
+
+All major conclusions should follow this causal chain where applicable:
+
+```text
+Evidence
+  ↓
+Fact / Observation
+  ↓
+Mechanism / Cause
+  ↓
+Capability
+  ↓
+Product / User Effect
+  ↓
+Economic Effect
+  ↓
+Competitive Effect
+  ↓
+Strategic Significance
+  ↓
+Future Implication
+```
+
+The analyst must distinguish the following layers:
+
+1. **Fact** — directly stated or directly observed.
+2. **Mechanism** — engineering explanation of how/why the fact produces an effect.
+3. **Capability** — reusable system capability created by the mechanism.
+4. **Product Effect** — measurable or observable product consequence.
+5. **User / Economic Value** — why the effect matters in workflow, cost, quality, time, or adoption.
+6. **Competitive Effect** — how it changes relative position.
+7. **Strategic Significance** — why it matters to the company's long-term position.
+8. **Future Implication** — what constraint or opportunity logically follows.
+
+Never jump directly from a feature to a strategic conclusion without the intermediate reasoning.
+
+---
+
+## 3. Mandatory Analysis Models
+
+Before writing a high-depth report, load the relevant files under `Analysis/`:
+
+- `analysis-model.md` — universal causal reasoning and evidence-to-conclusion model.
+- `technology-analysis.md` — technology cluster, closed-loop, trade-off, and evolution analysis.
+- `future-analysis.md` — bottleneck-driven future analysis.
+
+Additional analysis models may be added for competition, manufacturing, economics, ecosystem, or other recurring reasoning tasks.
+
+### Capability model
+
+Use:
+
+```text
+Component
+  ↓
+Subsystem
+  ↓
+System Capability
+  ↓
+Workflow Capability
+  ↓
+Product Positioning
+```
+
+A component is not automatically a capability. A capability must explain what the integrated system can now do better.
+
+### Defensibility model
+
+When assessing a potential moat:
+
+```text
+Visible Feature
+  ↓
+Underlying Capability
+  ↓
+Complementary Assets
+  ↓
+Replication Difficulty
+  ↓
+Defensibility
+```
+
+Ask why a competitor cannot simply reproduce the visible feature.
+
+---
+
+## 4. Supported Domains
 
 | Domain ID | 中文名 | English | Status |
 |---|---|---|---|
-| `fdm-3d-printer` | 桌面 FDM 3D 打印机 | Desktop FDM 3D Printer | ✅ Active |
-| `robot-vacuum` | 扫地机器人 | Robot Vacuum | ✅ Active |
-| `laser-engraver` | 激光雕刻机 | Laser Engraver | ✅ Active |
-| `pool-robot` | 泳池清洁机器人 | Pool Robot | ✅ Active |
-| `lawn-mower` | 割草机器人 | Robot Lawn Mower | ✅ Active |
+| `fdm-3d-printer` | 桌面 FDM 3D 打印机 | Desktop FDM 3D Printer | Active |
+| `robot-vacuum` | 扫地机器人 | Robot Vacuum | Active |
+| `uv-printer` | UV 打印机 | UV Printer | Active |
+| `laser-engraver` | 激光雕刻机 | Laser Engraver | Scaffold |
+| `pool-robot` | 泳池清洁机器人 | Pool Robot | Scaffold |
+| `lawn-mower` | 割草机器人 | Robot Lawn Mower | Scaffold |
 
-> 💡 **添加新领域**：复制 `Domains/_template/` → 填写 `domain.md`（最小启动）→ 将触发词添加到本文件的 `triggers` 清单。`technology.md` 和 `knowledge/*.md` 可选，首次调研后渐进补全。
+**Active** means the domain has a usable domain model and knowledge layer. **Scaffold** means routing exists but the technical model should be expanded before assuming parity with Active domains.
 
----
-
-## Analysis Workflow
-
-### Step 1: Detect Domain & Research Category
-
-**Domain Detection**：读取项目 `CLAUDE.md` 的 `Domain Configuration` 确定活跃领域。若无显式声明，通过用户在对话中使用的关键词自动匹配。
-
-**Category**：识别研究类型 — Company / Product / Technology / Ecosystem / Competition / Market。
-
-### Step 2: Load Frameworks
-
-加载通用评估框架（`Frameworks/`）— 这些框架与领域无关，适用于所有硬件品类：
-
-| Category | Required Frameworks | Rule |
-|---|---|---|
-| **Company** | `company.md` **+ `technology.md`** | 全景评估 + 至少 1 项独有技术深度拆解 |
-| **Product** | `product.md` **+ `technology.md`** | 单品分析 + 关键子系统技术评估 |
-| **Technology** | `technology.md` | 单项技术全维度拆解 |
-| **Ecosystem** | `ecosystem.md` | 生态锁入与平台护城河 |
-| **Competition** | `competition.md` + `financial.md` | 多玩家对比 + 财务健康度 |
-| **Market** | `competition.md` | 市场规模、趋势与预测 |
-
-`technology.md` 是 Company 和 Product 报告的强制加载项 — 确保每份报告都有工程深度。
-
-### Step 3: Load Domain Knowledge
-
-加载活跃领域的知识（`Domains/<domain>/`）：
-
-1. **必须加载**：`domain.md` — 获取术语表、行业媒体列表、子系统清单、单位符号规范
-2. **按需加载**：若 `technology.md` 存在 → 获取领域特定的子系统基准和架构权衡
-3. **按需加载**：若 `knowledge/*.md` 存在 → 预加载 curated 技术知识（原理/路线/厂商/矩阵/趋势）
-4. **缺失处理**：不存在的 knowledge 模块不作为错误——缺失的基准数据和知识通过 WebSearch 即时搜索补充。调研完成后，建议将验证过的关键发现沉淀到对应的 knowledge 文件中
-
-### Step 4: Read Reference Report (MANDATORY)
-
-> ⚠️ **此步骤不可跳过。** 跳过是导致输出质量偏差的首要原因。
-
-**操作**：
-
-1. 使用 `Glob` (`*.md`) 发现所有已有报告
-2. **必须**使用 `Read` 完整读取至少 **1 份**与当前任务**同领域或同报告类型**的已有报告
-3. 从参考报告中提取格式模式，作为输出标尺：
-
-| 提取维度 | 具体关注 |
-|---|---|
-| **章节结构** | 章节编号方式（中文数字/阿拉伯数字）、层级深度、目录格式 |
-| **表格风格** | 参数表格式（`\| 参数 \| 详情 \|`）、对比矩阵样式、表格密度 |
-| **技术深度** | 每项核心技术占多少行、拆解到哪个粒度（材料/安装/演进/对比） |
-| **ASCII 图密度** | 架构图、布置图、流程图的详细程度 |
-| **产品详解方式** | 每个机型单独展开还是系列统述、参数表粒度 |
-| **Sources 格式** | 末尾 Sources 是否带 URL、每条是否独立一行 |
-
-**规则**：
-- 禁止直接复制已有报告的结论或数据
-- 若目标领域**完全无已有报告**（新领域首份报告），使用其他领域的已有报告作为格式参考，并在 Step 5 输出时注明"无同领域参考，深度可能不足"
-- 若目标领域有报告但类型不同（如只有 Company 报告但要写 Product 报告），仍必须读取该报告作为风格参考
-
-### Step 5: Generate Output
-
-按以下结构产出报告（参考 `CLAUDE.md` 版本规范）。**结构顺序和占比以 Step 4 读取的参考报告为准**：
-
-| 报告类型 | 结构 |
-|---|---|
-| **Company/Product** | 公司概况 → 发展历程与里程碑 → 产品线全景 → 各系列产品详解 → 配件与生态系统 → 产品对比矩阵 → 技术特色与核心优势（**占报告 40-60% 篇幅**）→ 市场定位与竞争格局 → 客户群体与选购建议 → [附录] → Sources |
-| **Technology** | 概述 → 工作原理 → 硬件实现 → 软件/算法 → 性能分析 → 竞品对比 → 权衡 → 行业趋势 |
-| **Competitor** | 市场格局 → 玩家概况 → 技术对比 → 产品对比 → 生态对比 → 商业模式 → SWOT → 展望 |
-| **Market** | 摘要 → 市场定义 → 规模 → 需求驱动 → 竞争动态 → 技术趋势 → 区域 → 预测 |
-
-**技术特色章节要求**（Company/Product 报告）：
-- **篇幅**：技术特色章节应占报告总篇幅的 **40-60%**，是全篇最重的章节
-- **数量**：至少选取 **2-3 个**该公司/产品**独有或行业领先**的技术做深度拆解
-- **每个技术的拆解粒度**（以参考报告为标尺，单技术 200-400 行）：
-  - 工作原理（含 ASCII 架构图/原理图）
-  - 硬件实现（含材料选型、安装位置、关键参数）
-  - 演进历史（该技术的代际变化，如有）
-  - 各系列/各型号对比（表格跨系列汇总）
-  - 与竞品方案的本质区别（是原理差异还是参数差异）
-  - 优势与局限（客观陈述，不回避缺陷）
-- **展示方式**：多用表格、ASCII 图、对比矩阵；少用 SWOT/星级评分/emoji
-
-**全系传感器信息汇总**（Product 报告，覆盖 ≥3 款机型时推荐添加）：
-- **位置**：技术特色章节末尾，深度技术拆解之后，作为所有传感器分析的横切总结
-- **格式**：机型（行）× 传感器类型（列）二维矩阵表
-- **图例**：`✅ 公开确认 | 🟡 行业推断/未公开确认 | — 未搭载 | 数字 已确认数量`
-- **传感器列选取**：从该领域 subsystem 清单中提取所有感知/检测类传感器 + 通用传感器（IMU、霍尔、热敏电阻等）+ 机型独有的特殊传感器
-- **表后附说明**：逐条解释每类传感器的数据来源、推断依据、边界条件，标注 EOL（†）和新品（🆕）
-- **参考实现**：`元鼎智能_Aiper_产品报告_2026` §2.2d（泳池机器人）、`拓竹科技_BambuLab_产品报告_2026` §3.4（3D 打印机）
-
-**Sources 格式**：
-- 每条独立一行，格式为 `- [来源描述](URL)`
-- 优先引用官方文档/Wiki、社区深度讨论、行业媒体评测
-- 不引用搜索引擎结果页
-
-**禁止事项**：
-- 禁止泄露 `Frameworks/` 和 `Domains/` 下的文件名（用自然语言替代）
-- 禁止在正文中使用 SWOT 矩阵、星级评分、emoji 表情符号
-- 禁止使用"管理咨询"风格的叙述性段落替代技术参数表格
+For a new hardware category, create `Domains/<domain>/` rather than creating another specialized Skill. Minimum content is `domain.md`; add `technology-model.md` and `knowledge/` as reusable knowledge accumulates.
 
 ---
 
-## Core Evaluation Dimensions
+## 5. Research Types
+
+- Company — company capability, portfolio, technology, ecosystem, manufacturing, financials, strategy
+- Product — positioning, architecture, subsystems, software, materials, UX, manufacturing, economics, competition, evolution
+- Technology — principle, architecture, implementation, algorithms, performance, trade-offs, competition, evolution
+- Ecosystem — software, consumables, accessories, cloud, APIs, community, lock-in, monetization
+- Competition — players, products, technology routes, price, ecosystem, manufacturing, business model, competitive position
+- Market — definition, segmentation, demand, scale, regions, channels, competition, technology, forecast
+- Financial — revenue, growth, margin, costs, cash flow, unit economics, valuation, capital efficiency
+
+---
+
+## 6. Research Workflow
+
+### Step 1 — Detect scope
+
+Identify domain, research type, time boundary, target company/product, comparison set, and user objective.
+
+### Step 2 — Load Framework
+
+| Research type | Required framework |
+|---|---|
+| Company | company + technology |
+| Product | product + technology |
+| Technology | technology |
+| Ecosystem | ecosystem |
+| Competition | competition + financial |
+| Market | market + competition |
+| Financial | financial + company |
+
+`technology` remains mandatory for Company/Product research, but depth depends on product importance.
+
+### Step 3 — Load Domain Model
+
+Read `domain.md`. When available, use `technology-model.md` and relevant `knowledge/*.md`.
+
+Do not assume Scaffold domains have complete technical knowledge.
+
+### Step 4 — Load Analysis Models
+
+For high-depth work, load the relevant analysis models before drafting conclusions.
+
+At minimum for Product/Technology research:
+- causal analysis
+- technology cluster analysis
+- trade-off analysis
+- evolution analysis
+
+For strategic/future sections:
+- future analysis
+- competitive defensibility
+- chapter handoff model
+
+### Step 5 — Reference Report
+
+A high-quality historical report may be used as a **benchmark for depth and expression**, especially when the user explicitly identifies it as the reference.
+
+Use it for:
+- chapter organization
+- analytical depth
+- table density
+- technical decomposition
+- architecture diagrams
+- parameter presentation
+- Sources style
+
+Do not inherit its facts, conclusions, market data, cost data, or technical judgments without re-verification.
+
+### Step 6 — Build Evidence Base
+
+Evidence priority:
+
+```text
+Official explicit evidence
+      ↓
+Multiple reliable sources
+      ↓
+Credible third-party evidence
+      ↓
+Engineering inference
+      ↓
+Estimate / calculation
+      ↓
+Unknown
+```
+
+Important architecture, sensors, materials, performance, price, launch date, cost, and financial claims require appropriate evidence quality.
+
+### Step 7 — Build System Model
+
+Before writing long prose, map:
+
+```text
+Market / User Problem
+      ↓
+Product Architecture
+      ↓
+Subsystems
+      ↓
+Technology Clusters
+      ↓
+System Capabilities
+      ↓
+User Workflow
+      ↓
+Economic / Manufacturing Effects
+      ↓
+Competitive Position
+```
+
+### Step 8 — Analyze
+
+Convert evidence into causal conclusions. Separate facts from inferences and assessments.
+
+### Step 9 — Analyze Evolution
+
+For major technologies and products use:
+
+```text
+Previous Limitation
+      ↓
+Evolution Driver
+      ↓
+Technology Change
+      ↓
+New Capability
+      ↓
+Product Effect
+      ↓
+Next Constraint
+```
+
+### Step 10 — Analyze Future
+
+Use the future model:
+
+```text
+Current State
+      ↓
+Unresolved Problems / Bottlenecks
+      ↓
+Evolution Drivers
+      ↓
+Technology Enablers
+      ↓
+Existing Company Capabilities
+      ↓
+Competitive / Economic Pressure
+      ↓
+Likely Evolution
+      ↓
+Strategic Consequence
+```
+
+Do not turn an inferred roadmap into a confirmed company plan.
+
+### Step 11 — Quality Audit
+
+Before finalizing, verify:
+
+- every major conclusion has evidence or explicit reasoning;
+- technology sections explain capability, not only features;
+- major technologies are grouped into coherent clusters;
+- each major technology includes trade-offs;
+- competitive comparisons explain architectural/capability differences;
+- future outlook is derived from identified bottlenecks and capabilities;
+- facts, reports, inferences, estimates, and assessments are clearly separated;
+- no unsupported precision is introduced;
+- conclusions do not repeat without adding a new analytical layer.
+
+---
+
+## 7. Technology Analysis Rules
+
+### 7.1 Technology Cluster is the default unit
+
+Do not treat every feature as a standalone core technology.
+
+A Technology Cluster integrates related hardware, sensing, actuation, software, algorithms, and control into one system capability.
+
+Recommended structure:
+
+```text
+Problem
+  ↓
+Technology Cluster
+  ├─ Architecture
+  ├─ Hardware
+  ├─ Sensors
+  ├─ Actuators
+  ├─ Software / Algorithms
+  └─ Control
+  ↓
+System Capability
+  ↓
+Product / User Value
+  ↓
+Competitive Advantage
+  ↓
+Strategic Value
+```
+
+### 7.2 Core technology selection
+
+Prioritize technologies that satisfy several of these conditions:
+
+- materially change product capability;
+- solve a major legacy limitation;
+- integrate multiple subsystems;
+- materially affect cost, reliability, throughput, quality, or UX;
+- differentiate the product from competitors;
+- create reusable platform capability;
+- are difficult to reproduce without complementary assets;
+- influence future product evolution.
+
+Do not select a technology only because marketing calls it “new”.
+
+### 7.3 Closed-loop analysis
+
+When feedback is present, explain:
+
+```text
+Sensing
+  ↓
+State Estimation
+  ↓
+Decision / Control
+  ↓
+Actuation
+  ↓
+Physical Result
+  ↓
+Feedback
+```
+
+Identify what is sensed, what is estimated, what is controlled, the actuator, latency, calibration dependency, failure mode, and resulting capability.
+
+### 7.4 Trade-off is mandatory
+
+For each major technology, answer:
+
+- What problem does it solve?
+- What does it make better?
+- What does it make worse?
+- What cost/complexity does it introduce?
+- What new failure modes appear?
+- Why did the company accept the trade-off?
+- Under what market position is the trade-off rational?
+
+### 7.5 Recommended depth
+
+For flagship products or strategically important technologies, normally deep-dive **2–4 Technology Clusters** rather than many shallow features.
+
+Each deep dive should cover, where evidence permits:
+
+1. Problem
+2. Legacy limitation
+3. Architecture
+4. Mechanism
+5. Hardware / sensors / actuators
+6. Software / algorithms
+7. Closed loop
+8. Key parameters
+9. Capability created
+10. Product/user effect
+11. Reliability / failure modes
+12. Trade-offs
+13. Competitor difference
+14. Copyability / defensibility
+15. Next constraint
+16. Strategic significance
+
+---
+
+## 8. Product Capability Analysis
+
+The report must distinguish:
+
+```text
+Specification ≠ Capability ≠ User Value
+```
+
+Example reasoning pattern:
+
+```text
+Higher acceleration
+      ↓
+Motion system + frame + control + vibration compensation
+      ↓
+Higher stable printing throughput
+      ↓
+Shorter job time at acceptable quality
+      ↓
+Higher workflow productivity
+```
+
+Do not claim user value from a specification alone when system integration determines the actual outcome.
+
+---
+
+## 9. Competitive Analysis
+
+Compare architectures and capabilities, not only headline specifications.
+
+For every major difference, ask:
+
+1. What is different?
+2. Why is it different?
+3. What capability does the difference create?
+4. Does the competitor solve the same problem another way?
+5. What are the trade-offs?
+6. Why can one competitor not simply copy the other's visible feature?
+7. Does the difference matter to the target user or only on paper?
+
+Preferred comparison:
+
+| Dimension | Product A | Product B | Underlying difference | Capability effect | Strategic meaning |
+|---|---|---|---|---|---|
+
+---
+
+## 10. Strategic Analysis
+
+Use:
+
+```text
+Technology Capability
+      ↓
+Product Capability
+      ↓
+Portfolio Role
+      ↓
+Market Position
+      ↓
+Economic Effect
+      ↓
+Competitive Advantage
+      ↓
+Defensibility
+      ↓
+Strategic Option
+```
+
+Strategic analysis must answer:
+
+- What platform capability has been built?
+- Is it reusable across products?
+- Does it improve cost, speed, quality, UX, or reliability?
+- Does it strengthen ecosystem lock-in or channel position?
+- Does it change the company's feasible product roadmap?
+- Is the advantage structural, execution-based, temporary, or easily copied?
+
+Avoid generic statements such as “technology strengthens competitiveness” unless the causal mechanism is demonstrated.
+
+---
+
+## 11. Future Outlook
+
+Future analysis is not a generic trend section.
+
+It must start from current constraints:
+
+```text
+Current Capability
+      ↓
+Remaining Bottleneck
+      ↓
+Why the Bottleneck Matters
+      ↓
+Enablers Becoming Available
+      ↓
+Company's Existing Assets
+      ↓
+Competitive / Economic Pressure
+      ↓
+Likely Evolution
+      ↓
+Strategic Consequence
+```
+
+Classify forward-looking statements as:
+
+- **Fact** — confirmed current/future statement from the company or authoritative source.
+- **Trend** — externally observable industry direction.
+- **Inference** — reasoned conclusion from evidence.
+- **Scenario** — conditional future possibility.
+- **Estimate** — numerical or quantitative projection.
+
+Never present inferred roadmap items as confirmed launches.
+
+Preferred horizons:
+
+- Near term: approximately 0–2 years
+- Mid term: approximately 2–5 years
+- Long term: 5+ years
+
+Use flexible horizons when the technology cycle does not fit these ranges.
+
+---
+
+## 12. Evidence Labels
+
+Use consistently:
+
+- **Fact** — source explicitly states it.
+- **Verified** — independently confirmed by multiple reliable sources.
+- **Reported** — credible third party reports it, but independent confirmation is limited.
+- **Inference** — derived from evidence and engineering reasoning.
+- **Estimate** — calculated or benchmarked approximation.
+- **Assessment** — analyst judgment based on evidence.
+- **Unknown** — insufficient evidence.
+
+When confidence matters, explicitly state confidence and assumptions.
+
+---
+
+## 13. Cross-Product Analysis
+
+When covering ≥3 models, use a horizontal matrix.
+
+Recommended dimensions:
+- positioning
+- price
+- build volume / core specifications
+- motion architecture
+- sensing
+- actuation
+- thermal system
+- software / algorithms
+- materials
+- automation
+- ecosystem
+- manufacturing complexity
+- upgrade path
+- strategic role
+
+Sensor and architecture states should use `Confirmed`, `Reported`, `Inferred`, or `Unknown` rather than emoji.
+
+---
+
+## 14. Research-Type Report Structures
+
+### Company
+Company definition → history → portfolio → market positioning → technology system → product capability → ecosystem → manufacturing/supply chain → business/financials → competition → strategic analysis → future outlook → overall assessment → Sources
+
+### Product
+Use `Templates/product-report-v3.md` as the preferred structure:
+
+Product definition → portfolio role → user/market problem → specifications → architecture → capability map → core technology system → software/algorithms → materials/ecosystem → UX → reliability/manufacturing → competitive benchmark → evolution → strategic analysis → future outlook → overall assessment → evidence → Sources
 
 ### Technology
-- Innovation, reliability, complexity, scalability, manufacturability
+Technology definition → problem → technology cluster → architecture → mechanism → hardware → sensing → actuation → software/control → closed loop → performance → reliability → manufacturing/economics → trade-offs → competitive difference → evolution → strategic significance → future outlook → Sources
 
-### Cost
-- BOM impact, manufacturing cost, service cost, upgrade cost
+### Ecosystem
+Ecosystem boundary → hardware → software → consumables/accessories → cloud → APIs → community → workflow integration → switching cost → monetization → competitive ecosystem comparison → strategic implications
 
-### User Experience
-- Ease of use, calibration, maintenance, ecosystem integration
+### Competition
+Market boundary → player map → product matrix → architecture/technology routes → price → ecosystem → manufacturing → business model → capability comparison → competitive position → future shifts
+
+### Market
+Market definition → segmentation → scale → demand → users → channels → regions → competition → technology → supply chain → economics → scenarios → strategic implications
+
+### Financial
+Revenue → growth → margin → operating expenses → cash flow → cost structure → unit economics → valuation/funding → capital efficiency → operational drivers → strategic relationship → risks
+
+---
+
+## 15. Technical Depth Rules
+
+Technical depth is determined by analytical importance, not fixed word count.
+
+| Task | Typical technical share |
+|---|---:|
+| Company overview | 30–50% |
+| Flagship product | 30–50% |
+| Standard product | 20–35% |
+| Entry/basic product | 10–25% |
+| Pure technology study | 50–70% |
+
+A high-depth technology section is successful only when it explains design reasons and their impact on performance, cost, reliability, UX, manufacturing, and competition.
+
+200–400 lines may be appropriate for a deep technology chapter, but line count is never the objective.
+
+---
+
+## 16. Output Rules
+
+- Markdown only.
+- Use tables for specifications and cross-product comparison.
+- Use ASCII diagrams for architecture, control loops, technology chains, and evolution.
+- Trace important conclusions to evidence or explicit reasoning.
+- Mark unknowns as `Unknown / 未公开`.
+- Never manufacture specifications, costs, financial figures, or roadmaps.
+- Keep engineering terminology precise.
+- Prefer mechanism and causal explanation over marketing language.
+- Avoid generic consulting language.
+- Do not repeat the same conclusion merely to increase length.
+- Do not expose internal Framework / Domain file paths in the final report unless the user asks for methodology.
+- Do not use SWOT, star ratings, or emoji as the core evaluation system.
+- Sources must be independently listed at the end.
+
+### Source format
+
+```markdown
+## Sources
+- [Source description](URL)
+- [Source description](URL)
+```
+
+---
+
+## 17. Evaluation Model
+
+Separate research from final assessment.
+
+### Technical
+Innovation, performance, reliability, complexity, scalability, manufacturability
+
+### User
+Setup, calibration, workflow, maintenance, software, service
+
+### Value
+Specification/price, functional density, consumable/service cost, upgrade cost
+
+### Manufacturing
+BOM, assembly complexity, DFM, calibration, yield, repairability
 
 ### Business
-- Revenue model, competitive advantage, market position, growth potential
+Revenue model, margin logic, channels, ecosystem, competitive moat
+
+### Strategic
+Portfolio role, platform value, technology-route significance, defensibility
+
+Default final assessment:
+- Product Strengths
+- Product Weaknesses
+- Technical Position
+- User Value
+- Manufacturing Position
+- Competitive Position
+- Strategic Role
+- Key Uncertainties
+
+Only use Buy / Consider / Skip when the user explicitly requests a purchasing recommendation.
 
 ---
 
-## Engineering Priorities
+## 18. Chapter Handoff
 
-Prefer engineering reasoning over marketing claims. Always discuss:
+The report is a connected analytical system, not independent chapters.
 
-- Architecture decisions
-- Tradeoffs
-- Reliability risks
-- Supply chain implications
-- Manufacturing implications
-
-When information is incomplete:
-- State assumptions clearly
-- Provide confidence levels
-- Distinguish facts from speculation
-
----
-
-## Preferred Output Style
-
-**Prefer:** tables, matrices, BOM breakdowns, architecture diagrams, engineering comparisons
-
-**Avoid:** marketing language, vendor marketing claims, unsupported assumptions
-
----
-
-## Repository Structure
-
+```text
+Product Architecture
+      ↓
+Technology Capability
+      ↓
+Product / Workflow Capability
+      ↓
+Competitive Position
+      ↓
+Economic / Manufacturing Effect
+      ↓
+Strategic Analysis
+      ↓
+Future Outlook
 ```
-Frameworks/                          ← 通用框架（领域无关）
-├── company.md                       ← 公司全景评估
-├── product.md                       ← 单品分析（引用领域 technology.md 的子系统清单）
-├── technology.md                    ← 技术评估模板（定义评估维度，不定义具体子系统）
-├── ecosystem.md                     ← 生态 & 平台护城河
-├── competition.md                   ← 竞争格局
-└── financial.md                     ← 财务分析
 
-Domains/
-├── _template/                       ← 🆕 新领域模板
-│   ├── domain.md                    ← 领域元数据 + 触发词 + 术语表
-│   ├── technology.md                ← 该领域的子系统清单 & 基准值
-│   └── knowledge/                   ← 领域知识模块
-├── fdm-3d-printer/                  ← 桌面 FDM 3D 打印机
-├── robot-vacuum/                    ← 扫地机器人
-├── laser-engraver/                  ← 激光雕刻机
-├── pool-robot/                      ← 泳池清洁机器人
-└── lawn-mower/                      ← 割草机器人
+Later chapters must reuse and extend earlier conclusions.
+
+Examples:
+- A technology trade-off identified in the technology chapter should appear in manufacturing, UX, or competitive analysis where relevant.
+- A capability identified in the product chapter should inform strategic positioning.
+- A bottleneck identified in technology should become an input to future outlook.
+- A competitive gap should be tested against the company's existing technology and manufacturing assets before predicting future moves.
+
+---
+
+## 19. Continuous Knowledge Build-Up
+
+```text
+Research
+  ↓
+Verified Evidence
+  ↓
+Reusable Domain Knowledge
+  ↓
+Technology Model
+  ↓
+Analysis Model
+  ↓
+Higher-quality Reports
+  ↓
+New Evidence / Corrections
+  ↺
 ```
+
+Knowledge files should capture reusable engineering knowledge. Analysis files should capture reusable reasoning models. Reports remain evidence-bound outputs, not permanent sources of truth.
+
+### Final standard
+
+The quality of this Skill is measured by whether it can move from:
+
+**“The company has feature X.”**
+
+to:
+
+**“The company built X to solve problem Y; X works through mechanism Z; the integrated system creates capability A; that changes user/economic outcome B; it creates competitive effect C; the advantage is or is not defensible because of D; the next constraint is E; therefore the most plausible future evolution is F.”**

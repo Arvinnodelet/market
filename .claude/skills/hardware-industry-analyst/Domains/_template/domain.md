@@ -1,108 +1,191 @@
-# <Domain Name> Domain Configuration
+# <Domain Name> Domain Model
 
-> 🆕 新领域模板 — 复制本目录，填写此文件即可激活新硬件品类的分析能力。
->
-> **最小启动**：只需填写本文件（`domain.md`）。`technology.md` 和 `knowledge/*.md` 可选，渐进补全。
-
----
+> 新领域模板。复制本目录后，先完成 `domain.md`，再逐步补全 `technology-model.md` 与 `knowledge/`。Domain Model 定义“研究什么”；Technology Model 定义“技术如何组织并产生能力”；Knowledge 定义“深入理解什么”。
 
 ## Metadata
 
 - **domain_id**: `<kebab-case-id>`
 - **name_zh**: `<中文名称>`
 - **name_en**: `<English Name>`
-- **category**: `<Consumer Robot / Fabrication Tool / Home Service Robot / Outdoor Robot>`
+- **category**: `<Consumer Hardware / Fabrication Tool / Home Robot / Outdoor Robot / Sensor / Other>`
+- **scope**: `<研究边界>`
 
----
+## 1. Domain Definition
 
-## Triggers
+### Definition
+- 
 
-> 这些触发词会添加到技能 SKILL.md 的 triggers 清单中。
+### Included
+- 
 
-```yaml
-# 复制到 SKILL.md 的 triggers 字段
-- <中文产品名>
-- <English product name>
-- <品牌名 1>
-- <品牌名 2>
-- <核心技术术语 1>
-- <核心技术术语 2>
+### Excluded
+- 
+
+## 2. Product Taxonomy
+
+| Segment | Product Type | Typical Price | Primary User | Main Differentiator |
+|---|---|---:|---|---|
+| | | | | |
+
+> 产品分类与技术分类分开。这里回答“市场上有什么产品”，不要把知识模块直接当作产品分类。
+
+## 3. Users & Use Cases
+
+| User | Need | Workflow | Purchase Driver | Pain Point |
+|---|---|---|---|---|
+| | | | | |
+
+## 4. Domain Workflow
+
+```text
+Input
+  ↓
+Preparation
+  ↓
+Core Process
+  ↓
+Control / Sensing
+  ↓
+Output
+  ↓
+Inspection / Maintenance / Service
 ```
 
----
+Replace the generic flow with the actual end-to-end domain workflow.
 
-## Key Subsystems
+## 5. Key Technology / Subsystems
 
-> 定义该领域硬件的技术子系统。这决定了报告的技术维度框架。
->
-> `Knowledge Module` 列为**可选**——有则预加载 curated 知识，无则 WebSearch 即时搜索。
-> 建议：先列出子系统清单，knowledge 文件在首次调研时自动沉淀。
+| Order | Subsystem | What It Does | Key Metrics | Knowledge Module |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
 
-| Order | Subsystem | Knowledge Module | What It Covers |
+## 6. Domain-Specific Benchmarks
+
+| Dimension | Core Metrics | Measurement / Comparison Notes |
+|---|---|---|
+| Performance | | |
+| Quality | | |
+| Reliability | | |
+| Automation | | |
+| Materials / Environment | | |
+| UX | | |
+| Economics | | |
+
+> 明确区分厂商宣传指标与可比、可复现的实际性能。必要时定义测试条件、工作负载与口径。
+
+## 7. Technology Questions
+
+### Core Technology
+- 
+
+### Hardware
+- 
+
+### Sensors & Control
+- 
+
+### Algorithms / Software
+- 
+
+### Materials / Environment
+- 
+
+### Manufacturing / Reliability
+- 
+
+## 8. Industry Media & Data Sources
+
+1. Official manufacturer documentation
+2. Regulatory / certification databases
+3. Professional industry media
+4. Engineering communities
+5. Specialist reviews / teardowns
+6. Supply-chain sources
+
+> 搜索引擎结果和聚合站主要用于发现来源，不作为高置信度事实的最终证据。
+
+## 9. Terminology
+
+| English | 中文 | Definition | Notes |
 |---|---|---|---|
-| 1 | | *(可选) `knowledge/.md`* | |
-| 2 | | *(可选) `knowledge/.md`* | |
-| 3 | | *(可选) `knowledge/.md`* | |
-| 4 | | *(可选) `knowledge/.md`* | |
-| 5 | | *(可选) `knowledge/.md`* | |
-| 6 | | *(可选) `knowledge/.md`* | |
+| | | | |
 
----
+## 10. Notation & Units
 
-## Industry Media & Data Sources
+- Length: `<unit>`
+- Mass: `<unit>`
+- Speed: `<unit>`
+- Power: `<unit>`
+- Other domain-specific units: `<unit>`
 
-> 按优先级排列。AI 会优先从这些来源获取信息。
+## 11. Key Players
 
-1. 公司官网 / Official Wiki
-2. 行业媒体：
-3. 社区论坛：
-4. 供应链公开信息
-5. 竞品对比评测
+| Player | Chinese Name | Role | Main Products |
+|---|---|---|---|
+| | | | |
 
----
+> 名单用于研究入口，不代表市场排名；市场份额与排名必须通过证据单独验证。
 
-## Terminology
+## 12. Common Technical Trade-offs
 
-> 中英文术语映射表。保证报告用词一致、准确。
+| Trade-off | Option A | Option B | Impact |
+|---|---|---|---|
+| | | | |
 
-| English | 中文 | 说明 |
-|---|---|---|
-| | | |
+## 13. Research Boundaries
 
----
-
-## Notation
-
-> 领域特定的符号和单位规范。
-
-- **核心指标**: `<notation>`
-- **End of Life**: `[EOL]` or `†`；新产品：`🆕`
-- **Product names**: 使用官方型号
-- **File names**: `公司名_Brand_报告类型_年份.md`
-- **First mention**: `中文官方名（English Name）`；此后使用上下文合适的简称
-
----
-
-## Key Players
-
-> 该领域的主要厂商。初次调研时可通过 WebSearch 补全。
-
-| Player | Chinese Name | Role (Leader / Challenger / Niche / Emerging) |
-|---|---|---|
-| | | |
-| | | |
-| | | |
-
----
-
-## Progressive Build-Up（渐进补全策略）
-
-```
-第 1 次使用：domain.md（触发词 + 术语 + 玩家）→ WebSearch 即时搜索 → 产出报告
-第 2 次使用：上次报告中发现的基准数据 → 沉淀到 technology.md 的评分矩阵
-第 3 次使用：积累的技术路线对比 → 沉淀到 knowledge/*.md
-...
-第 N 次使用：knowledge 模块趋向完整，WebSearch 只为验证和更新
+```text
+Domain
+  ↓
+Core Technology
+  ↓
+Hardware / Materials / Environment
+  ↓
+Sensors / Control / Algorithms
+  ↓
+Firmware / Software / UX
+  ↓
+Output Performance / Reliability / Economics
 ```
 
-> 💡 不需要一开始就填满。`domain.md` 的 Key Subsystems 清单 + Terminology 已足够 AI 生成有质量的第一份报告。后续每次调研自然积累 knowledge。
+明确哪些问题属于本 Domain，哪些应交由相邻 Domain 或通用 Framework 处理。
+
+## 14. Knowledge Map
+
+```text
+Knowledge Map
+│
+├── Core Technology
+├── Hardware
+├── Sensors
+├── Control
+├── Algorithms
+├── Firmware / Software
+├── Materials / Environment
+└── Reliability / Service
+```
+
+> Knowledge Map 是导航，不要求每个 Domain 都拥有完全相同的文件集合；只有当模块会实质影响产品性能或研究结论时才建立独立知识文件。
+
+## 15. Progressive Knowledge Build-Up
+
+```text
+domain.md
+   ↓
+first research
+   ↓
+technology-model.md benchmarks
+   ↓
+knowledge modules
+   ↓
+repeated research / validation
+   ↓
+more complete domain model
+```
+
+Only promote information into long-term knowledge when it is reusable and sufficiently validated.
