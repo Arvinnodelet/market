@@ -3,25 +3,23 @@
 ## 1. System Model
 
 ```text
-User Question
+User Request
      ↓
-SKILL.md — orchestration
+SKILL.md — scope, routing, and depth selection
      ↓
-Research Type + Domain Detection
+Research Type + Domain + Quick / Standard / Deep
      ↓
-Frameworks — how to investigate
+Relevant Frameworks + Domain + Knowledge + Playbooks
+     ↕
+Evidence Management — capture, verify, trace, and update throughout
      ↓
-Domains — what matters technically
+Analysis Models + Evaluation
      ↓
-Evidence — how reliable the claims are
+Templates — when a structured deliverable is needed
      ↓
-Playbooks — how to execute recurring deep dives
+Report / Focused Answer
      ↓
-Research + Analysis + Evaluation
-     ↓
-Templates — how to structure output
-     ↓
-Report
+Quality Audit
 ```
 
 Reference reports are optional side inputs used only for output-style and depth calibration.
@@ -32,7 +30,8 @@ Reference reports are optional side inputs used only for output-style and depth 
 |---|---|---|
 | SKILL | How should the agent operate? | routing, workflow, quality gates |
 | Frameworks | What should be investigated and how should it be evaluated? | company, product, technology, market, competition, ecosystem, financial |
-| Domains | What is technically important in this category? | taxonomy, workflow, technology model, subsystems, software, algorithms, sensors, electronics, materials, reliability |\n| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |
+| Domains | What is technically important in this category? | taxonomy, workflow, technology model, subsystems, software, algorithms, sensors, electronics, materials, reliability |
+| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |\n| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |
 | Evidence | Why should this claim be trusted? | source hierarchy, confidence, fact/inference rules |
 | Playbooks | How should a recurring task be executed? | teardown, BOM, competitor comparison, launch, roadmap, supply chain, cost |
 | Templates | How should the result be presented? | company, product, technology, market, competition, ecosystem, financial |
@@ -124,17 +123,20 @@ The Domain technology model is not a second evaluation framework. It defines the
 
 ## 5. Evidence Flow
 
+Evidence is not a single sequential stage. It is maintained throughout discovery, verification, analysis, drafting, and review.
+
 ```text
-Source
-  ↓
-Evidence
-  ↓
-Fact / Verified / Reported
-  ↓
-Inference / Estimate
-  ↓
-Assessment
+Discover source → Capture metadata → Verify claim support
+       ↑                                ↓
+       └── Re-check / update ← Analyze and draft
+                                        ↓
+                         Fact / Reported / Inference
+                         Estimate / Assessment / Unknown
+                                        ↓
+                              Quality audit
 ```
+
+For reusable Knowledge, preserve source URL or document, publisher/type, publication or access date, applicability (model/revision/region/conditions), evidence label, confidence, and limitations where practical. Repeated copies of one source are not independent corroboration.
 
 No silent upgrades are allowed:
 
