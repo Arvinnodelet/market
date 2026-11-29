@@ -3,6 +3,8 @@
 ## Metadata
 
 - **Domain:** FDM / FFF 3D Printing
+- **Status:** Developing
+- **Status note:** Broad technical coverage exists; quantitative architecture benchmarks and product-specific examples require source-level validation before being used as factual comparisons.
 - **Scope:** Consumer / Prosumer / Professional Desktop
 - **Primary Focus:** Product, Technology, Software, Materials, Manufacturing, Reliability, Ecosystem
 - **Analysis Unit:** System Capability / Technology Cluster
