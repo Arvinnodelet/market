@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Analyze software algorithms that convert printer state, sensor data and toolpath commands into higher-quality, more reliable physical output.
+Maintain a cross-subsystem inventory of algorithms used for motion, extrusion, thermal control, calibration, sensing, and failure detection. This is the algorithm-level index; detailed runtime motion execution belongs in `motion-control.md`, and measurement-to-parameter calibration workflows belong in `calibration-algorithms.md`.
 
 ## Core Algorithms
 
