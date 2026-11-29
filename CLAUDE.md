@@ -77,26 +77,50 @@ The shared evidence rules are maintained in:
 
 ## 6. Report Governance
 
-Use the report structure appropriate to the project and the requested deliverable. Do not force every project into one global folder structure or one universal report template.
+Every research report must begin with the metadata block below. This is mandatory for all report types and project domains; do not omit fields. Replace placeholders with actual values. If a field cannot be established, write `Unknown / 未知` rather than inventing information. Keep the metadata at the very top of the report, before the title or executive summary.
 
-For substantial reports, include relevant metadata near the beginning:
-- Version, when the document is maintained as a versioned report
-- Last updated date
-- Research scope and target product/company
-- Research type
-- Evidence cutoff date, where relevant
-- Authoring method or analyst, when required by the project
-- Key assumptions and confidence/uncertainty
+```markdown
+> **版本**：V<major>.<minor>.<patch>
+>
+> **更新日期**：YYYY-MM-DD
+>
+> **报告日期**：YYYY-MM-DD
+>
+> **作者**：Claude Code + 3D Printing Industry Analyst
+>
+> **研究类别**：Company / Product / Technology / Competition / Market
+>
+> **置信度**：High / Medium / Low
+>
+> **数据来源**：Official Website / Industry Media / Community
+>
+> **Change List**
+>
+> | Version | Date | Change Description |
+> |---------|------|-------------------|
+```
 
-Use semantic versioning only for maintained reports with an explicit version history:
-- Patch: correction, clarification, or evidence update without structural change.
-- Minor: additive sections or meaningful scope expansion.
-- Major: structural redesign or substantial rewrite.
+### Versioning (SemVer)
 
-For versioned reports:
-- Keep the newest change-log entry first.
-- Write change descriptions in Chinese unless the project specifies another language.
-- Preserve prior conclusions when still valid; identify superseded conclusions rather than silently deleting important history.
+All maintained reports must use `V<major>.<minor>.<patch>` and follow these rules:
+
+| Level | Trigger | Example |
+|---|---|---|
+| Patch | Fix errors, add data, or enrich existing content without changing the report structure | V1.0.0 → V1.0.1 |
+| Minor | Add new report sections | V1.0.1 → V1.1.0 |
+| Major | Structural reorganization or rewrite | V1.1.0 → V2.0.0 |
+
+- The initial release starts at `V1.0.0`, unless an existing report has an established version history.
+- Update the version and `更新日期` whenever report content changes.
+- `报告日期` is the report's original publication date; do not change it during routine updates.
+- Add one row to the Change List for every released version, newest first. Keep previous entries.
+- Do not increment the version for formatting-only changes that do not alter report content.
+- Use the exact metadata field names and author string shown above. Do not substitute a different template based on the research domain.
+- The allowed research categories are Company, Product, Technology, Competition, and Market. Select the primary category; if a report genuinely spans categories, list the primary category and clarify the secondary scope in the report body.
+- For Data Sources, list the source classes actually used (Official Website, Industry Media, Community). Add more than one when applicable; do not imply a source class was used if it was not.
+- Confidence is an overall assessment of the report's material conclusions, not a substitute for claim-level evidence labels.
+
+For substantial reports, also include the research scope, target product/company, evidence cutoff date where relevant, key assumptions, and limitations in the report body.
 
 ## 7. Naming, Units, and Terminology
 
