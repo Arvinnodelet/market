@@ -105,8 +105,7 @@ Examples:
 ```text
 拓竹科技_BambuLab_产品报告_2026.md
 创想三维_Creality_产品报告_2026.md
-CoreXZ_技术分析报告_2026.md
-消费级3D打印机市场研究报告_2026.md
+
 ```
 
 ---
