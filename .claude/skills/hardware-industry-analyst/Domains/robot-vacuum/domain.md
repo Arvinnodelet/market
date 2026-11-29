@@ -3,6 +3,8 @@
 ## Metadata
 
 - **domain_id**: `robot-vacuum`
+- **status**: Developing
+- **status_note**: Domain and knowledge coverage exist, but several quantitative benchmarks and vendor/model mappings remain unverified and must not be treated as validated market facts.
 - **name_zh**: 扫地机器人
 - **name_en**: Robot Vacuum
 - **category**: Home Service Robot
