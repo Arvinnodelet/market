@@ -1,6 +1,8 @@
 # UV Printer Color Management Knowledge
 
 ## 1. Objective
+
+This module focuses on device characterization and color reproduction (ICC profiles, linearization, gamut, ink limits, and substrate-specific color behavior). Rasterization, screening implementation, nozzle compensation, and pass scheduling are covered in `algorithms.md`.
 Color management converts digital color data into predictable physical output despite differences in ink, printhead, substrate, curing and printer settings.
 
 ```text
