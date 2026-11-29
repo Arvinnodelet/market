@@ -32,7 +32,7 @@ Reference reports are optional side inputs used only for output-style and depth 
 |---|---|---|
 | SKILL | How should the agent operate? | routing, workflow, quality gates |
 | Frameworks | What should be investigated and how should it be evaluated? | company, product, technology, market, competition, ecosystem, financial |
-| Domains | What is technically important in this category? | taxonomy, workflow, technology model, subsystems, software, algorithms, sensors, electronics, materials, reliability |
+| Domains | What is technically important in this category? | taxonomy, workflow, technology model, subsystems, software, algorithms, sensors, electronics, materials, reliability |\n| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |
 | Evidence | Why should this claim be trusted? | source hierarchy, confidence, fact/inference rules |
 | Playbooks | How should a recurring task be executed? | teardown, BOM, competitor comparison, launch, roadmap, supply chain, cost |
 | Templates | How should the result be presented? | company, product, technology, market, competition, ecosystem, financial |
@@ -76,7 +76,7 @@ Continuous refinement
 ```
 
 - **Scaffold**: routing entry exists, but technical model and knowledge coverage are incomplete.
-- **Active**: sufficient Domain Model + Technology Model + core Knowledge coverage exists for production research.
+- **Developing**: core scope or technical model is being established; coverage is partial.\n- **Active**: sufficient Domain Model + Technology Model + useful core Knowledge coverage exists for routine research.\n- **Validated**: key models and reusable claims have been reviewed against reliable sources and, where applicable, practical or technical evidence.\n\nA lifecycle status describes the maturity of the research assets, not the truth of every claim they contain.
 
 ### Responsibilities inside a Domain
 
@@ -182,9 +182,9 @@ Domain Knowledge Update
 Future Research
 ```
 
-Only stable and sufficiently verified information should be promoted into long-term Domain knowledge. Temporary prices, promotions and unverified speculation should remain research evidence rather than permanent knowledge.
+Promote durable, reusable information into Domain Knowledge only with provenance and an explicit evidence label. Temporary prices, promotions, volatile availability, and unverified speculation should remain dated research evidence rather than permanent knowledge. Re-check applicability before reusing a claim for another model, hardware revision, firmware version, region, or operating condition. Mark superseded claims rather than leaving conflicting statements unexplained.
 
-## 8. Design Principle
+## 8. Research Depth\n\n| Mode | Purpose | Loading behavior |\n|---|---|---|\n| Quick | Focused question or initial orientation | Load only directly relevant materials; concise answer; no forced report template. |\n| Standard | Bounded product, company, or technology analysis | Load relevant Framework, Domain model, key Knowledge modules, and Evidence guidance. |\n| Deep | Strategic study, flagship product, teardown, market study, or explicit deep research | Load relevant Analysis models, Playbooks, Frameworks, Domain materials, Evidence guidance, and Templates. |\n\nUse the lightest mode that satisfies the request. Do not equate depth with word count.\n\n## 9. Design Principle
 
 The system standardizes **how research is performed**, not the exact content of every industry.
 
