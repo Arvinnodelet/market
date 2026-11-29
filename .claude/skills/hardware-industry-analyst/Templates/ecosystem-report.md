@@ -95,4 +95,16 @@ Use a 1–5 scale only after defining dimensions, criteria, benchmark, and evide
 
 ## Sources
 
-- [Source description](URL)
+Group sources by source class; do not mix official sources with community sources in one group. Include identifiable source titles, exact URLs, and publication or access dates where available. List only sources actually consulted.
+
+### Official Sources
+- [Source title](URL) — Published: YYYY-MM-DD
+
+### Regulatory / Standards
+- [Source title](URL) — Accessed: YYYY-MM-DD
+
+### Industry Media
+- [Source title](URL) — Published: YYYY-MM-DD
+
+### Community
+- [Source title](URL) — Accessed: YYYY-MM-DD
