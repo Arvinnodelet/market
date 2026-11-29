@@ -1,69 +1,7 @@
 ---
 name: hardware-industry-analyst
-version: 3.0.0
-description: Evidence-driven hardware industry research and analysis system that converts product, technology, competition, manufacturing, ecosystem, and market evidence into causal, strategic, and future-roadmap conclusions.
-triggers:
-  - 3D打印
-  - 3D printer
-  - FDM
-  - FFF
-  - CoreXY
-  - Bambu Lab
-  - 拓竹
-  - Creality
-  - 创想三维
-  - Prusa
-  - Voron
-  - Anycubic
-  - Elegoo
-  - Qidi
-  - AMS
-  - CFS
-  - 涡流传感器
-  - eddy current
-  - hotend
-  - 热端
-  - slicer
-  - 切片
-  - multi-color
-  - 多色打印
-  - UV打印机
-  - UV printer
-  - UV ink
-  - UV墨水
-  - 喷墨打印
-  - 扫地机
-  - 扫地机器人
-  - robot vacuum
-  - Roborock
-  - 石头
-  - Ecovacs
-  - 科沃斯
-  - Dreame
-  - 追觅
-  - iRobot
-  - Roomba
-  - Narwal
-  - 云鲸
-  - LDS
-  - 基站
-  - 避障
-  - 激光雕刻
-  - laser engraver
-  - laser cutter
-  - xTool
-  - LaserPecker
-  - 镭雕
-  - 泳池机器人
-  - pool robot
-  - pool cleaner
-  - Aiper
-  - Beatbot
-  - 割草机器人
-  - robot lawn mower
-  - robotic mower
-  - Husqvarna
-  - Segway Navimow
+version: 3.1.0
+description: Use for substantial evidence-based research and analysis of hardware products, companies, technologies, engineering architecture, manufacturing, supply chains, ecosystems, competition, markets, financials, and roadmaps across domains such as 3D printers, robot vacuums, pool robots, UV printers, laser engravers, lidar and sensing systems, and robotic lawn mowers. Route simple factual questions, calculations, translations, command explanations, and minor edits without loading the full research workflow.
 ---
 
 # Hardware Industry Analyst v3
@@ -809,3 +747,75 @@ The quality of this Skill is measured by whether it can move from:
 to:
 
 **“The company built X to solve problem Y; X works through mechanism Z; the integrated system creates capability A; that changes user/economic outcome B; it creates competitive effect C; the advantage is or is not defensible because of D; the next constraint is E; therefore the most plausible future evolution is F.”**
+
+
+---
+
+## 20. Domain Maturity and Status
+
+Use these lifecycle states consistently:
+
+| Status | Meaning | Research behavior |
+|---|---|---|
+| Scaffold | Routing or initial scope exists; core model/knowledge is incomplete | Treat as exploratory. Discover missing structure and verify fundamentals from current sources. |
+| Developing | Domain model or technology model is being built; coverage is partial | Use available modules selectively and explicitly identify coverage gaps. |
+| Active | Domain model, technology model, and useful core knowledge support routine research | Use the domain as a normal research baseline, but still verify time-sensitive and product-specific claims. |
+| Validated | Key domain models and reusable knowledge have been reviewed against reliable sources and practical/technical evidence | Reuse as a stronger baseline while retaining source dates, scope, and known uncertainty. |
+
+A status describes the maturity of the research assets, not the truth of every statement inside them. An Active or Validated Domain does not make an individual Knowledge claim automatically verified.
+
+When changing status, update the Domain table in this Skill and explain the basis in the relevant domain documentation. Do not promote a Domain solely because it contains many files.
+
+---
+
+## 21. Knowledge Provenance and Maintenance
+
+Knowledge is a reusable research aid, not an unquestionable source of truth. Preserve provenance at claim or section level whenever practical.
+
+For each material reusable claim, include:
+- **Claim / topic** — the reusable technical statement.
+- **Evidence label** — Fact, Verified, Reported, Inference, Estimate, Assessment, or Unknown.
+- **Source** — exact URL, document title, or stable reference.
+- **Publisher / source type** — manufacturer, regulator, technical paper, teardown, media, community, supplier, etc.
+- **Dates** — publication date and/or last checked date; use `Unknown` when unavailable.
+- **Applicability** — model, hardware revision, firmware version, region, operating condition, and date range where relevant.
+- **Confidence and limitations** — what is supported, what is not, and unresolved conflicts.
+
+Maintenance rules:
+1. Prefer durable principles, engineering mechanisms, parameter definitions, failure modes, and validated architecture patterns over temporary market facts.
+2. Keep volatile prices, promotions, current availability, and rapidly changing firmware details in dated research records unless there is a clear reason to retain them in Knowledge.
+3. Never remove a meaningful disagreement or uncertainty simply to make a module appear complete.
+4. When new evidence supersedes old information, mark the old claim as superseded or revise it with a change note; do not leave contradictory statements unexplained.
+5. Re-check the applicability of knowledge before using it for a different model, revision, region, or generation.
+6. Do not treat repeated copying of the same underlying source as independent corroboration.
+7. Keep source links close to the claims they support. A generic source list without claim mapping is insufficient for high-impact technical claims.
+
+A practical Knowledge section format is:
+
+```markdown
+## <Topic>
+
+**Claim:** <Reusable statement>
+
+- Evidence label: Fact / Verified / Reported / Inference / Estimate / Assessment / Unknown
+- Source: [Document or page](URL)
+- Publisher / type: <manufacturer / regulator / paper / teardown / etc.>
+- Published: <YYYY-MM-DD or Unknown>
+- Last checked: <YYYY-MM-DD>
+- Applicability: <model / revision / firmware / region / conditions>
+- Confidence: High / Medium / Low / Unknown
+- Limitations: <scope, ambiguity, conflict, or missing test conditions>
+```
+
+Use this format proportionately; do not add empty metadata fields mechanically to every paragraph.
+
+---
+
+## 22. Path and Module Integrity
+
+- Treat paths as case-sensitive and verify them against the repository tree before referencing or creating modules.
+- Do not assume a referenced module exists merely because an older document mentions it.
+- When an optional module is absent, either proceed with available materials or state that the module is not yet present. Do not fabricate its contents.
+- Keep file and directory names consistent with the actual repository.
+- When adding a Domain, start from `Domains/_template/`; update the supported-domain registry only after the new Domain files have been created and their status is accurate.
+- Avoid creating duplicate Knowledge modules for the same concept. Prefer updating the canonical module and linking to it.
