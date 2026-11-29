@@ -31,7 +31,7 @@ Reference reports are optional side inputs used only for output-style and depth 
 | SKILL | How should the agent operate? | routing, workflow, quality gates |
 | Frameworks | What should be investigated and how should it be evaluated? | company, product, technology, market, competition, ecosystem, financial |
 | Domains | What is technically important in this category? | taxonomy, workflow, technology model, subsystems, software, algorithms, sensors, electronics, materials, reliability |
-| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |\n| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |
+| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |
 | Evidence | Why should this claim be trusted? | source hierarchy, confidence, fact/inference rules |
 | Playbooks | How should a recurring task be executed? | teardown, BOM, competitor comparison, launch, roadmap, supply chain, cost |
 | Templates | How should the result be presented? | company, product, technology, market, competition, ecosystem, financial |
