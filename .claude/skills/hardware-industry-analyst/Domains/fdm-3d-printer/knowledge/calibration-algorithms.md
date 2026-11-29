@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Analyze automatic and semi-automatic procedures that characterize the printer and convert measurements into compensation parameters.
+Analyze calibration workflows that measure a machine or process, estimate parameters, and apply compensation. Keep this module focused on the measurement procedure, estimator, parameter scope, and validation; do not duplicate the general algorithm inventory in `algorithms.md`.
 
 ## Calibration Chain
 

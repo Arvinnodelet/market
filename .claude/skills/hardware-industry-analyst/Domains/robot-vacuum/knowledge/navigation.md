@@ -1,159 +1,152 @@
-# Navigation Systems Knowledge Base
+# Robot Vacuum Navigation Systems Knowledge
 
 ## Purpose
 
-Evaluate navigation technologies used in robot vacuums — LiDAR SLAM, vSLAM, dToF, and hybrid approaches. Covers mapping speed, accuracy, reliability in different environments, and manufacturing cost implications.
+Evaluate localization, mapping, obstacle perception, path planning, and recovery in robot vacuums. Treat navigation as a system that combines sensors, calibration, state estimation, planning, motion control, and environmental constraints.
 
----
+This module is a technology framework, not a verified product benchmark. Product examples, model assignments, numerical ranges, and industry-adoption claims must be independently sourced before use.
 
-# LiDAR SLAM (Laser Distance Sensor)
+## 1. Navigation System Chain
 
-## Principle
+```text
+Sensors + Odometry
+       ↓
+Calibration / Time Synchronization
+       ↓
+Feature or Range Extraction
+       ↓
+Localization + Mapping (SLAM or other method)
+       ↓
+Map / State Representation
+       ↓
+Coverage + Local Path Planning
+       ↓
+Motion Control
+       ↓
+Observed Result + Recovery
+```
 
-360° rotating laser turret emits infrared pulses and measures time-of-flight to build a 2D point cloud of the room. SLAM algorithm uses the point cloud for simultaneous localization and mapping.
+A sensor does not by itself constitute a navigation system. Evaluate the full chain and identify where localization, planning, and control are implemented.
 
-## Typical Specs
+## 2. Rotating LDS / 2D Laser Scanning
 
-| Metric | Entry | Mid | High-End |
-|---|---|---|---|
-| Scan Rate | 5–6 Hz | 6–8 Hz | 8–10 Hz |
-| Range | 8–10 m | 10–12 m | 12–16 m |
-| Angular Resolution | 0.5–1.0° | 0.3–0.5° | 0.15–0.3° |
-| Mapping Speed | 2–4 min/100m² | 1–3 min/100m² | <1 min/100m² |
+A rotating laser distance sensor samples the surrounding environment over angle and can provide a 2D range scan for localization and mapping.
 
-## Advantages
+Important architecture distinction:
+- The rotating turret describes the scanning mechanism, not the ranging principle.
+- Depending on the sensor design, distance may be measured using optical triangulation, phase-based methods, pulsed time-of-flight, or another ranging implementation.
+- Do not describe all rotating LDS units as pulsed-ToF devices.
+- Confirm the actual ranging principle from the sensor datasheet, teardown, or other reliable evidence.
 
-- Works in complete darkness (active illumination)
-- Fast initial mapping — 360° scan in one rotation
-- High accuracy for wall-following and room perimeter
-- Mature technology, well-understood
-- Low compute requirements (2D point cloud)
+Strengths can include active sensing in low ambient light and useful geometric structure for room-scale mapping.
 
-## Disadvantages
+Limitations can include a largely planar scan, mechanical wear or contamination in moving assemblies, limited semantic object recognition, and occlusion from furniture geometry. The actual operating envelope depends on scan plane, optical design, calibration, reflectivity, and firmware.
 
-- Mechanical turret — moving parts, wear/failure point
-- Turret adds height (~3–5cm) to robot profile
-- Cannot detect transparent obstacles (glass doors/windows)
-- Limited furniture detail (2D only — sees legs as circles)
-- Dust/debris can foul turret bearing over time
+## 3. Visual SLAM (vSLAM)
 
-## Typical Implementations
+A camera-based system tracks visual features or learned visual representations over time to estimate motion and construct a map.
 
-- Roborock: Custom LDS turret on all Qrevo and S-series
-- Ecovacs: dToF LiDAR (solid-state) on X series
-- Dreame: Custom LDS with modulated laser
-- Xiaomi: Off-the-shelf SLAMTEC RPLIDAR on budget models
+Variants include:
+- Monocular camera
+- Stereo camera
+- RGB-D camera
+- Camera combined with inertial and wheel-odometry data
 
----
+Evaluation questions:
+- Is metric scale observable or constrained by additional sensors?
+- What happens in darkness, glare, low-texture scenes, or repeated patterns?
+- Is active illumination used?
+- What is the camera field of view and mounting direction?
+- How are motion blur, rolling shutter, and camera calibration handled?
+- Does the map contain geometry only, or semantic object labels as well?
 
-# vSLAM (Visual SLAM)
+Do not equate a camera used for obstacle detection with a vSLAM navigation camera.
 
-## Principle
+## 4. Direct Time-of-Flight (dToF) and Depth Sensing
 
-Monocular or binocular camera captures visual features (edges, corners, textures). SLAM algorithm tracks features frame-to-frame to estimate pose and build a sparse/dense map.
+dToF estimates distance from photon travel time. Implementations may use different emitter, detector, optics, modulation, and signal-processing architectures; SPAD is one detector technology, not a mandatory property of every dToF system.
 
-## Typical Specs
+In robot vacuums, depth sensors may support near-field obstacle detection, surface measurement, or mapping. Their role must be distinguished from the robot's primary localization sensor.
 
-| Metric | Monocular vSLAM | Stereo vSLAM | RGB-D vSLAM |
-|---|---|---|---|
-| Depth Accuracy | Low (scale ambiguity) | Medium | High |
-| Light Dependency | High | High | Medium (active IR) |
-| Compute Requirement | Medium | High | High |
-| Cost | Low | Medium | High |
+Evaluate:
+- Emitter wavelength and optical power
+- Detector type and array geometry
+- Field of view and measurement range
+- Frame rate and latency
+- Ambient-light tolerance
+- Multipath / reflective / dark-target behavior
+- Eye-safety classification and optical window design
+- Calibration and coordinate-frame alignment
+- Whether output is used for detection, mapping, or closed-loop navigation
 
-## Advantages
+Do not assume all dToF products produce a dense 3D depth map or operate at a particular frame rate.
 
-- No mechanical turret — lower profile robot (can go under furniture)
-- Rich visual information — furniture type, room type recognition
-- Potential for object-level mapping (chair, table, sofa)
-- Camera can serve dual-purpose (obstacle avoidance + mapping)
+## 5. Structured Light and Other Active Depth Methods
 
-## Disadvantages
+Structured-light systems project a known optical pattern and infer depth from its observed deformation or displacement. They are distinct from dToF even when both use infrared illumination.
 
-- Requires ambient light (fails in dark rooms unless IR illuminator)
-- Higher compute requirements (ISP + neural network)
-- Feature-poor environments (plain walls, uniform floors) cause drift
-- Privacy concerns (camera in home)
+Evaluate:
+- Pattern type and wavelength
+- Projector-camera geometry
+- Baseline and calibration
+- Working distance and field of view
+- Ambient-light sensitivity
+- Reflective, transparent, dark, or textureless target behavior
+- Depth uncertainty and invalid-pixel rate
 
-## Typical Implementations
+Do not use “3D structured light”, “dToF”, and “LiDAR” interchangeably. Confirm the actual principle.
 
-- iRobot: vSLAM on Roomba j9/combo — ceiling-facing camera
-- Dyson: 360° panoramic camera + vSLAM (discontinued)
-- Budget robots: Downward-facing optical flow (not true vSLAM)
+## 6. Hybrid Navigation
 
----
+A hybrid system may combine laser ranging, cameras, inertial sensing, wheel odometry, depth sensors, bumpers, and cliff sensors.
 
-# dToF (Direct Time-of-Flight)
+The benefit depends on:
+- Sensor complementarity
+- Calibration and time synchronization
+- Fusion architecture
+- Fault detection and fallback behavior
+- Compute and power budget
+- Whether redundant sensors improve availability or merely add complexity
 
-## Principle
+The presence of multiple sensors does not prove sensor fusion. Identify which measurements are fused and how they affect the estimated state or robot action.
 
-Infrared laser array emits modulated light pulses; SPAD (Single Photon Avalanche Diode) sensor array measures return time for each pixel. Produces a 3D depth map at video frame rates.
+## 7. Evaluation Matrix
 
-## Advantages
+| Dimension | Required evidence |
+|---|---|
+| Localization | Error definition, drift, repeatability, recovery behavior |
+| Mapping | Map completeness, scale accuracy, update behavior |
+| Coverage | Test area, room geometry, obstacles, repeat runs |
+| Obstacle handling | Object set, size, material, lighting, approach speed |
+| Low-light behavior | Ambient illumination and active-light configuration |
+| Robustness | Reflective, transparent, dark, and low-texture surfaces |
+| Runtime | Sensor and compute power under a defined operating mode |
+| Reliability | Mechanical wear, contamination, calibration drift |
+| Safety | Cliff / obstacle response and failure-safe behavior |
 
-- Solid-state (no moving parts)
-- 3D depth information (not just 2D slices)
-- Works in dark (active IR illumination)
-- Small form factor (can be embedded in bumper)
-- High refresh rate (15–30 fps)
+## 8. Product Comparison Rules
 
-## Disadvantages
+For each named product, record:
+- Exact model, region, and hardware revision
+- Sensor model or confirmed sensing principle
+- Sensor placement and field of view
+- Firmware / software version where known
+- Manufacturer claims separately from independent test results
+- Test conditions, date, source URL, and confidence
 
-- Higher cost than mechanical LDS
-- Range typically shorter than LDS (6–8m vs 12–16m)
-- Sunlight interference (IR from sun saturates SPAD array)
-- Manufacturing calibration complexity
+Do not assign a company's entire product line to one sensor architecture. Product configurations can vary by model, region, and generation.
 
-## Typical Implementations
+## 9. Research Questions
 
-- Ecovacs: dToF on X2/X5 series — solid-state front-facing
-- Roborock: ReactiveAI 2.0 (dToF + RGB camera)
-- Dreame: 3D structured light (near-infrared speckle pattern)
+1. Which sensor provides global localization?
+2. Which sensor handles near-field obstacle avoidance?
+3. What is the actual ranging principle of the laser sensor?
+4. How are IMU and wheel odometry fused?
+5. How does the system recover after wheel slip or localization loss?
+6. What changes when the robot enters a dark, reflective, or feature-poor area?
+7. Which sensor faults are detected, and what fallback mode is used?
+8. What is the measurable effect on coverage, collision rate, and cleaning time?
 
----
+## 10. Evidence Rules
 
-# Hybrid Navigation
-
-## Principle
-
-Combines multiple sensors — typically LDS + camera + dToF — fusing data for robust navigation in all conditions.
-
-## Advantages
-
-- Best of all worlds — LDS speed + visual detail + 3D obstacle
-- Graceful degradation (if one sensor fails, others compensate)
-- Premium positioning (table-stakes for flagship tier)
-
-## Disadvantages
-
-- Highest BOM cost (3+ sensors)
-- Complex sensor fusion software
-- Calibration requirements between coordinate frames
-
-## Typical Implementations
-
-- Roborock S8 MaxV Ultra: LDS + RGB + dToF + IR structured light
-- Dreame X40 Ultra: LDS + RGB + 3D structured light
-- Ecovacs X5 Pro: dToF LiDAR + RGB + AI camera
-
----
-
-# Evaluation Matrix
-
-| Technology | Accuracy | Speed | Dark Performance | Reliability (no moving parts) | BOM Cost | Best For |
-|---|---|---|---|---|---|---|
-| **Mechanical LDS** | High | Fast | Excellent | Medium (turret wear) | Low-Medium | Mid-range, dark homes |
-| **Monocular vSLAM** | Medium | Medium | Poor | High | Low | Budget, well-lit homes |
-| **Stereo vSLAM** | High | Slow | Medium (IR) | High | Medium-High | Premium visual mapping |
-| **dToF** | High | Fast | Good | Very High | Medium-High | Premium solid-state |
-| **Hybrid (LDS+RGB+dToF)** | Very High | Fast | Excellent | Medium | High | Flagship |
-
----
-
-# Industry Trends (2024–2026)
-
-- **Solid-state replacing mechanical LDS**: dToF and solid-state LiDAR gradually replacing spinning turrets in premium segment
-- **RGB camera as standard on mid-range+**: Obstacle avoidance + visual mapping + video call features
-- **AI-based semantic mapping**: Identifying furniture types, room types, and dirt patterns
-- **Multi-floor memory with auto-recognition**: Saved maps for different floors, auto-detection of which floor
-- **Navigation compute moving to NPU**: On-device inference for real-time obstacle classification
+All numeric specifications, product-to-sensor mappings, model examples, market adoption claims, and “industry trend” statements require a source and date. Separate manufacturer specifications, independent test results, third-party reports, and engineering inference. If the evidence is absent, label the item `Unknown / 未公开` rather than presenting a precise estimate.

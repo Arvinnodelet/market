@@ -2,6 +2,8 @@
 
 ## 1. Role
 
+This module owns rasterization, screening, channel data preparation, nozzle compensation, pass planning, and timing algorithms. Color reproduction, ICC characterization, linearization, and ink-limit strategy are detailed in `color-management.md`; physical jetting and fluidics are covered by `printhead.md` and `ink-system.md`.
+
 UV printer algorithms convert visual intent into spatially and temporally controlled ink deposition. They connect RIP output, printhead firing, motion, curing, and calibration.
 
 ```text

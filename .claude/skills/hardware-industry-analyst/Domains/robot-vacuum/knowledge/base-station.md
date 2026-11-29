@@ -1,145 +1,133 @@
-# Base Station Knowledge Base
+# Robot Vacuum Base Station Knowledge
 
 ## Purpose
 
-Evaluate the multifunction base station — the docking and maintenance hub that has become a key differentiator in premium robot vacuums. The base station determines the robot's autonomy ceiling and ongoing maintenance burden.
+Evaluate the docking station as a system that restores robot readiness and reduces manual maintenance. Analyze docking, charging, dust transfer, mop service, water handling, drying, consumables, safety, reliability, and user workload.
 
----
+This module is an engineering framework, not a market specification database. Do not treat generic temperature, capacity, pressure, noise, power, service-interval, or success-rate values as product facts. Verify every numerical value against an exact model, region, hardware revision, and test condition.
 
-# Base Station Functions
+## 1. Functional Architecture
 
-## Feature Stack by Tier
+A multifunction base may implement some combination of:
 
-| Function | Budget | Mid | Premium | Flagship |
-|---|---|---|---|---|
-| **Charging** | ✅ | ✅ | ✅ | ✅ |
-| **Auto-Empty (dust)** | ❌ | ✅ | ✅ | ✅ |
-| **Mop Washing** | ❌ | ❌ | ✅ | ✅ |
-| **Hot Air Drying** | ❌ | ❌ | ✅ (40–45°C) | ✅ (50–60°C) |
-| **Water Tank Refill** | ❌ | ❌ | ❌ | ✅ |
-| **Detergent Dispensing** | ❌ | ❌ | ❌ | ✅ |
-| **Hot Water Mop Wash** | ❌ | ❌ | ❌ | ✅ (50–60°C) |
-| **UV Sterilization** | ❌ | ❌ | ❌ | Optional |
+- Charging and battery communication
+- Dustbin auto-emptying
+- Mop washing / rinsing
+- Mop drying
+- Clean-water refill
+- Dirty-water collection
+- Detergent dispensing
+- Wastewater filtration or separation
+- Direct plumbing connection
+- Consumable and fault monitoring
 
----
+Feature presence varies by model. Do not infer a complete feature set from a product family name.
 
-# Auto-Empty System
+## 2. Docking and Electrical Interface
 
-## Architecture
+Evaluate:
+- Mechanical alignment and tolerance
+- Contact-based or contactless charging
+- Dock detection and communication
+- Docking success across approach angles and floor conditions
+- Charging power and thermal behavior
+- Contact contamination and corrosion
+- Recovery after interrupted docking
+- Electrical and water-system safety separation
 
+## 3. Auto-Empty System
+
+Typical functional chain:
+
+```text
+Robot Dustbin
+    ↓
+Docking Port Alignment
+    ↓
+Airflow / Transfer Mechanism
+    ↓
+Filter / Dust Bag / Collection Bin
+    ↓
+Exhaust Path
 ```
-Robot Dustbin (~300–400ml)
-    │
-    ▼  (docking: suction port aligns)
-Base Station Motor (high-power BLDC)
-    │
-    ▼  (airflow carries dust)
-Dust Bag (2.5–3.5L, HEPA-filtered exhaust)
+
+Evaluate:
+- Transfer efficiency by debris type
+- Hair and fine-dust handling
+- Filter efficiency and pressure drop
+- Dust leakage during docking and bag replacement
+- Noise spectrum and duration
+- Bag / bin capacity and replacement burden
+- Clogging, sealing, and motor reliability
+
+Do not compare suction-pressure claims without knowing measurement location, operating point, airflow, nozzle restriction, and test method.
+
+## 4. Mop Washing and Water Management
+
+Possible functions include pad rinsing, rotary mop washing, roller cleaning, clean-water delivery, dirty-water collection, and detergent dosing.
+
+Evaluate:
+- Water flow and distribution
+- Soil removal under controlled contamination
+- Cross-contamination between clean and dirty paths
+- Filter and tray clogging
+- Odor and biofilm management
+- Tank usability and spill risk
+- Plumbing compatibility and backflow protection
+- Maintenance frequency under a defined household workload
+
+Hot-water washing claims require the measured water temperature at the relevant interface, not only heater setpoint or marketing wording.
+
+## 5. Drying
+
+Drying architectures may use passive ventilation, forced ambient air, or heated air.
+
+Evaluate:
+- Air temperature at the mop / drying interface
+- Airflow distribution
+- Drying time under controlled humidity and mop loading
+- Energy consumption
+- Noise
+- Thermal protection
+- Odor / microbial-control claims and supporting test method
+
+Do not equate “heated drying” with sterilization or disinfection without validated microbiological evidence.
+
+## 6. Maintenance and Consumables
+
+| Component | Maintenance question |
+|---|---|
+| Dust bag / bin | Replacement, dust leakage, clogging |
+| Clean-water tank | Refill, cleaning, biofilm |
+| Dirty-water tank | Emptying, odor, residue |
+| Wash tray / filter | Access, debris accumulation, cleaning effort |
+| Mop / roller | Wear, replacement, drying |
+| Detergent | Compatibility, dosing, residue |
+| Sensors / contacts | Cleaning, corrosion, fault detection |
+| Plumbing kit | Installation, leak detection, service access |
+
+Measure user effort and maintenance interval under a stated usage profile. Avoid universal replacement intervals.
+
+## 7. Autonomy and System-Level Value
+
+The base station can reduce manual intervention, but it also adds cost, size, energy use, water handling, noise, and new failure modes.
+
+Assess autonomy as a complete workflow:
+
+```text
+Cleaning Task
+   ↓
+Return / Dock
+   ↓
+Charge + Empty + Wash + Dry + Refill (functions vary)
+   ↓
+Fault / Consumable Check
+   ↓
+Ready for Next Task
 ```
 
-## Key Specifications
+Quantify the number of manual interventions avoided and the maintenance work introduced by the station itself.
 
-| Metric | Entry | Premium | Notes |
-|---|---|---|---|
-| **Suction Power** | 15,000–20,000 Pa | 25,000–35,000 Pa | Base station vacuum motor |
-| **Dust Bag Capacity** | 2.0–2.5 L | 3.0–3.5 L | ~60–90 days between replacements |
-| **Empty Time** | 10–15s | 5–10s | Faster = less noise exposure |
-| **Empty Success Rate** | 85–95% | 95–99% | % of dustbin contents transferred |
-| **Noise During Empty** | 70–80 dB | 65–75 dB | Brief but loud — door-closing preference |
+## 8. Evidence Rules
 
-## Dust Bag Design
-
-| Type | Capacity | Cost/bag | Replacement Interval | Environmental |
-|---|---|---|---|---|
-| **Paper Bag** | 2.5–3.0 L | $2–4 | 60–90 days | Biodegradable |
-| **Non-woven Fabric** | 3.0–3.5 L | $3–5 | 60–90 days | Not biodegradable |
-| **Bagless (cyclone)** | Unlimited | None (wash) | Monthly wash | Best — but rare (Xiaomi) |
-
----
-
-# Mop Washing System
-
-## Washing Methods
-
-| Method | Clean Quality | Water Usage | Noise | Reliability |
-|---|---|---|---|---|
-| **Cold Water Scrubbing** | Medium | Medium | Medium | High |
-| **Hot Water Scrubbing (50–60°C)** | High | Medium | Medium | Medium (heater failure risk) |
-| **Ultrasonic Cleaning** | Experimental | Low | Low | Unknown |
-
-## Washing Mechanism
-
-| Mechanism | Description | Examples |
-|---|---|---|
-| **Rotary disc on textured plate** | Mop pads rotate against textured washboard | Roborock Qrevo, Dreame L20 |
-| **Rolling brush self-clean** | Internal roller mop cleans itself against water spray | Narwal, Dreame roller models |
-| **Stationary mop with water jets** | Vibrating mop pad washed by water spray | Older Roborock S-series |
-
----
-
-# Drying System
-
-| Method | Temperature | Duration | Power | Effectiveness |
-|---|---|---|---|---|
-| **Passive Air Dry** | Ambient | 4–6 hours | 0W | Low (mold risk in humid climates) |
-| **Warm Air (40–45°C)** | 40–45°C | 2–4 hours | 30–50W | Medium |
-| **Hot Air (50–60°C)** | 50–60°C | 1.5–3 hours | 50–80W | High |
-| **Dual-zone Hot Air** | 55–65°C | 1–2 hours | 60–100W | Very High |
-
----
-
-# Water Management
-
-## Tank Configurations
-
-| Configuration | Clean Water | Dirty Water | Refill/Drain Frequency | Examples |
-|---|---|---|---|---|
-| **Dual Onboard (no station)** | 200–300ml | 200–300ml | Every 1–2 cleans | Budget mopping bots |
-| **Station Dual Tank** | 3–5 L | 3–5 L | Every 1–4 weeks | Roborock Qrevo, Dreame |
-| **Plumbed (direct water)** | ∞ (plumbed) | ∞ (drain) | Never | Roborock S8 MaxV Ultra (plumbing kit) |
-
-## Key Innovation: Plumbing Kit
-
-Direct connection to household water supply + drain:
-- **Advantages**: Zero user intervention for water management
-- **Disadvantages**: Requires professional installation; not rental-friendly; higher upfront cost
-- **Adoption**: Roborock and Ecovacs offer optional plumbing kits for flagship models
-
----
-
-# Maintenance Burden
-
-| Component | Task | Frequency | User Pain |
-|---|---|---|---|
-| **Dust Bag** | Replace | 60–90 days | Low |
-| **Clean Water Tank** | Refill | 1–4 weeks | Medium (heavy when full) |
-| **Dirty Water Tank** | Empty + rinse | 1–2 weeks | Medium (odor) |
-| **Mop Pads** | Replace | 3–6 months | Low |
-| **Base Station Tray** | Clean | Monthly | Medium (debris buildup) |
-| **Sensors/Contacts** | Wipe | Monthly | Low |
-
----
-
-# Evaluation Matrix
-
-| Base Station Feature | User Value | BOM Cost | Reliability Risk | Noise Impact |
-|---|---|---|---|---|
-| **Auto-Empty** | 🔴 Critical | $20–40 | Low | High (brief) |
-| **Mop Washing** | 🔴 Critical | $25–50 | Medium (pump/valves) | Medium |
-| **Hot Air Drying** | 🟠 High | $10–20 | Low | Low (quiet fan) |
-| **Water Refill** | 🟡 Medium | $15–30 | Medium | Low |
-| **Detergent Auto-Dispense** | 🟡 Medium | $5–10 | Low | None |
-| **Hot Water Wash** | 🟡 Medium | $10–15 | Medium | Medium |
-| **UV Sterilization** | 🟢 Low (questionable efficacy) | $5–10 | Low | None |
-| **Plumbing Kit** | 🟠 High (for homeowners) | $30–50 (optional accessory) | Medium (leak risk) | None |
-
----
-
-# Industry Trends (2024–2026)
-
-- **Heat as premium differentiator**: Hot water wash + hot air dry becoming flagship standard
-- **Plumbing integration**: Direct water connection moving from niche to premium option
-- **Bagless auto-empty**: Xiaomi-style cyclone separation as eco-friendly alternative
-- **Base station miniaturization**: Smaller footprint for apartments — folding/retractable designs
-- **Detergent ecosystem lock-in**: Proprietary detergent cartridges (recurring revenue play)
-- **Self-cleaning base stations**: Auto-cleaning washboards and drain filters
+For each product-specific claim, record exact model, region, hardware revision, source URL, publication/access date, and test conditions. Separate manufacturer specifications from independent measurements and analyst estimates. Treat unsupported tier tables and market-wide ranges as hypotheses, not facts.

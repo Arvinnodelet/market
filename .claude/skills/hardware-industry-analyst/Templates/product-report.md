@@ -1,3 +1,22 @@
+> **版本**：V<major>.<minor>.<patch>
+>
+> **更新日期**：YYYY-MM-DD
+>
+> **报告日期**：YYYY-MM-DD
+>
+> **作者**：Claude Code + 3D Printing Industry Analyst
+>
+> **研究类别**：Company / Product / Technology / Competition / Market
+>
+> **置信度**：High / Medium / Low
+>
+> **数据来源**：Official Website / Industry Media / Community
+>
+> **Change List**
+>
+> | Version | Date | Change Description |
+> |---------|------|-------------------|
+
 # Product Report Template v3
 
 > **Purpose:** 将产品研究从“参数说明书”转化为“系统能力 → 用户价值 → 竞争差异 → 战略意义 → 未来演进”的证据驱动报告。
@@ -328,6 +347,22 @@ What the company built
 优先官方产品页、手册、技术文档、软件仓库、release notes、专利、认证、公司材料；其次专业评测、长期测试、拆解和工程社区。
 
 ```markdown
+## Scoring Matrix (when applicable)
+
+Use a 1–5 scale only after defining dimensions, criteria, benchmark, and evidence. Generic anchors: 1 = materially below benchmark; 2 = below benchmark; 3 = meets benchmark; 4 = better than benchmark; 5 = significantly exceeds benchmark. Use `N/A` when not applicable and `Unknown` when evidence is insufficient. Explain every score and disclose weights and aggregation if an overall score is calculated. Do not force scoring when evidence is inadequate.
+
 ## Sources
-- [Source description](URL)
-```
+
+Group sources by source class; do not mix official sources with community sources in one group. Include identifiable source titles, exact URLs, and publication or access dates where available. List only sources actually consulted.
+
+### Official Sources
+- [Source title](URL) — Published: YYYY-MM-DD
+
+### Regulatory / Standards
+- [Source title](URL) — Accessed: YYYY-MM-DD
+
+### Industry Media
+- [Source title](URL) — Published: YYYY-MM-DD
+
+### Community
+- [Source title](URL) — Accessed: YYYY-MM-DD

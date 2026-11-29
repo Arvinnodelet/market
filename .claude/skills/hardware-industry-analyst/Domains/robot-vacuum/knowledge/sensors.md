@@ -1,125 +1,126 @@
-# Sensor Systems Knowledge Base
+# Robot Vacuum Sensor Systems Knowledge
 
 ## Purpose
 
-Evaluate sensor technologies used in robot vacuums — obstacle avoidance, cliff detection, dirt sensing, carpet recognition, and environmental perception. Sensor capability directly determines navigation quality and collision avoidance performance.
+Map sensing technologies to the variables they measure, the functions they support, and the actions that follow. Sensor presence alone does not establish perception quality, navigation capability, or closed-loop control.
 
----
+This module is a system-analysis framework. It intentionally does not publish generic detection-rate, range, BOM-cost, or market-adoption numbers because these depend on the exact sensor, optics, firmware, object set, environment, and test protocol.
 
-# Obstacle Avoidance Systems
+## 1. Sensor Function Map
 
-## Technology Comparison
-
-| Technology | Detection Range | Object Resolution | Dark Performance | BOM Cost | Examples |
-|---|---|---|---|---|---|
-| **IR Bumper (contact)** | 0–5 cm | Binary (hit/no-hit) | N/A | Very Low | Budget < $200 |
-| **Ultrasonic** | 5–50 cm | Low (size estimate) | Good | Low | Mid-range |
-| **Line Laser (1D)** | 5–100 cm | Medium (contour) | Good | Medium | Mid-range + LDS |
-| **3D Structured Light** | 5–200 cm | High (3D depth map) | Good (IR projected) | Medium-High | Dreame, Roborock mid |
-| **RGB Camera + AI** | 10–500 cm | Very High (object ID) | Poor (needs light) | Medium | Camera-equipped |
-| **dToF + RGB Fusion** | 5–300 cm | Very High | Excellent | High | Roborock S8 MaxV |
-| **Stereo Camera + IR** | 10–400 cm | High | Good (IR illuminator) | High | iRobot j9 |
-
-## Object Recognition Capability
-
-| Object | Detection Rate (2024 Premium) | Detection Rate (2026 Premium) | Importance |
-|---|---|---|---|
-| Cables/Wires | 70–85% | 85–95% | 🔴 Critical (tangle risk) |
-| Pet Waste | 80–90% | 90–95% | 🔴 Critical (disaster scenario) |
-| Socks/Clothing | 80–90% | 90–95% | 🟠 High |
-| Shoes/Slippers | 90–95% | 95–99% | 🟠 High |
-| Pet Bowls | 85–90% | 90–95% | 🟡 Medium |
-| Scale/Weighing Scale | 70–80% | 80–90% | 🟡 Medium |
-
----
-
-# Cliff Sensors
-
-## Principle
-
-Downward-facing infrared proximity sensors detect sudden distance increase (stairs/ledges). Typically 3–6 sensors mounted around the robot perimeter.
-
-## Specifications
-
-| Metric | Entry | Premium |
+| Function | Possible sensing approaches | What must be verified |
 |---|---|---|
-| Sensor Count | 3–4 | 6 |
-| Detection Range | 5–15 cm | 5–20 cm |
-| False Positive Rate | Medium (dark floors) | Low (multi-wavelength) |
+| Contact / collision | Mechanical bumper, contact switch, motor-current inference | Contact threshold, coverage, debounce, response action |
+| Near-field obstacle detection | IR proximity, ultrasonic, laser triangulation, structured light, dToF, RGB/depth camera | Range, field of view, object size/material, ambient-light behavior |
+| Cliff / drop detection | Downward-facing optical proximity or other distance sensing | Floor reflectivity, transparent surfaces, sensor placement, fail-safe response |
+| Localization | Rotating LDS, camera, IMU, wheel encoders, other ranging sensors | Measurement principle, calibration, drift, fusion |
+| Carpet detection | Ultrasonic, optical sensing, motor-current/load inference, vision | Carpet types, detection latency, false positives, resulting behavior |
+| Dirt / debris detection | Acoustic, optical, mechanical, or vision-based sensing where implemented | Whether the feature exists in the target model and how it changes cleaning |
+| State / fault monitoring | Current, voltage, temperature, pressure, encoder, tank/cover switches | Fault thresholds, diagnostics, recovery behavior |
 
-## Challenges
+The listed approaches are possible design options, not claims that every product or market segment uses them.
 
-- **Dark/black floors**: Absorb IR — can cause false cliff triggers (robot refuses to clean)
-- **Highly reflective floors**: Mirror reflection can saturate sensor — false safe signal
-- **Glass floors/stairs**: Transparent — IR passes through, no detection
+## 2. Optical Obstacle Sensing
 
----
+Potential approaches include:
+- IR reflective proximity sensing
+- Line-laser triangulation
+- Structured-light depth sensing
+- Direct time-of-flight
+- RGB or RGB-D vision
 
-# Dirt Detection
+Do not group these under one generic “laser sensor” category. Identify emitter, detector, optics, geometry, signal processing, and ranging principle where possible.
 
-| Technology | Principle | Accuracy | Cost |
-|---|---|---|---|
-| **Acoustic (microphone)** | Listen for debris impact sound | Medium | Low |
-| **Optical (IR beam break)** | IR beam across intake — debris breaks beam | Medium | Low |
-| **Piezoelectric** | Vibration sensor on intake — debris impact | High | Medium |
-| **Vision-based** | Camera detects floor texture change | High (in development) | High |
+For each sensor, record:
+- Wavelength and emitter characteristics where public
+- Detector type
+- Field of view
+- Working distance and invalid measurement conditions
+- Target material, color, and reflectivity dependence
+- Ambient-light sensitivity
+- Update rate and end-to-end latency
+- Calibration requirements
+- Eye-safety information where relevant
 
----
+## 3. Object Recognition and Detection
 
-# Carpet Recognition
+Object recognition performance must be tied to a reproducible test protocol. A detection percentage is meaningless without:
+- Exact robot model and software version
+- Object taxonomy and physical dimensions
+- Object color, material, and surface condition
+- Floor type and ambient illumination
+- Object placement and approach direction
+- Number of trials and test area
+- Definition of successful detection and collision
+- False-positive and false-negative counts
 
-| Method | Accuracy | Response Time | Cost |
-|---|---|---|---|
-| **Ultrasonic echo** | Medium (80–90%) | 1–2s | Low |
-| **Current draw spike** | Medium (brush motor load change) | 0.5–1s | Very Low |
-| **Optical floor sensor** | High (95–98%) | <0.5s | Medium |
-| **Camera + AI** | Very High (98%+) | <0.5s | High |
+Do not use generic “premium robot detection rate” tables or year-over-year percentage improvements without a published, comparable dataset. Do not infer a model's capability from marketing feature names alone.
 
----
+## 4. Cliff / Drop Detection
 
-# Sensor Fusion Architecture (Typical Premium Robot)
+Downward-facing sensors may detect a sudden change in measured floor distance or reflected signal. Performance depends on sensor principle, geometry, floor material, incidence angle, contamination, and firmware thresholds.
 
+Test cases should include:
+- Dark / low-reflectance floors
+- Highly reflective surfaces
+- Transparent or glass-like surfaces
+- Different floor colors and textures
+- Sensor contamination and aging
+- Approach angle and speed
+- Safe stopping distance and recovery behavior
+
+Do not assume a fixed sensor count or universal detection range. Confirm the target model's hardware and test conditions.
+
+## 5. Carpet and Floor-Type Recognition
+
+Possible signals include ultrasonic response, optical reflectance, motor current/load, brush behavior, and camera-based classification.
+
+Evaluate:
+- Carpet pile height and material
+- Hard-floor transitions
+- Rugs with dark or patterned surfaces
+- Detection latency
+- False-positive / false-negative behavior
+- Whether the result changes suction, brush speed, mop lift, or route planning
+
+A sensor reading is not equivalent to a validated classification result.
+
+## 6. Sensor Fusion Architecture
+
+A product may distribute sensing and control across a main application processor, sensor hub, and real-time controller. This is an architecture pattern, not a universal implementation.
+
+For each sensor path, identify:
+
+```text
+Physical Variable
+      ↓
+Sensor / Front End
+      ↓
+Sampling + Calibration
+      ↓
+State Estimation / Classification
+      ↓
+Decision / Control
+      ↓
+Actuator or User Notification
 ```
-                    ┌─────────────────────┐
-                    │   Application SoC   │
-                    │  (Navigation + AI)  │
-                    └──────┬───┬──────────┘
-                           │   │
-              ┌────────────┘   └────────────┐
-              ▼                              ▼
-    ┌─────────────────┐            ┌─────────────────┐
-    │   Sensor Hub    │            │    ISP/NPU      │
-    │  (MCU realtime) │            │ (Camera + AI)   │
-    └───┬───┬───┬─────┘            └────┬────────────┘
-        │   │   │                       │
-   ┌────┘   │   └────┐           ┌─────┘
-   ▼        ▼        ▼           ▼
-┌─────┐ ┌─────┐ ┌──────┐   ┌─────────┐
-│Cliff│ │Ultr-│ │  IR  │   │  RGB    │
-│ ×6  │ │asonic│ │Bumper│   │ Camera  │
-└─────┘ └─────┘ └──────┘   └─────────┘
-```
 
----
+If the chain ends at an alert, describe it as monitoring or detection. Use “closed-loop control” only when the measured result changes machine behavior and the response can be verified.
 
-# Evaluation Matrix
+## 7. Evaluation Matrix
 
-| Sensor | Navigation Impact | Safety Impact | BOM Cost | Reliability | Adoption (2026) |
-|---|---|---|---|---|---|
-| **LDS Turret** | 🔴 Critical | 🟡 Low | $8–15 | Medium | 70% of mid+ |
-| **dToF/3D Structured Light** | 🟠 High | 🟠 High | $15–30 | High | 40% of premium |
-| **RGB Camera** | 🟡 Medium | 🔴 Critical | $5–12 | High | 60% of mid+ |
-| **Cliff Sensors** | 🟢 None | 🔴 Critical | $1–3 | High | 100% |
-| **Dirt Detection** | 🟢 None | 🟢 None | $1–5 | Medium | 50% |
-| **Carpet Sensor** | 🟡 Medium | 🟢 None | $2–8 | Medium-High | 80% of mid+ |
+| Dimension | Questions |
+|---|---|
+| Measurement | What physical quantity is sensed? |
+| Coverage | What field of view and blind spots exist? |
+| Performance | What are accuracy, repeatability, latency, and invalid-data rate? |
+| Environment | How do lighting, reflectivity, transparency, dust, and floor type affect it? |
+| Calibration | What is calibrated at factory or in the field? |
+| Fusion | Which other sensors contribute to the estimate? |
+| Control | What action changes based on the measurement? |
+| Reliability | How do contamination, aging, and misalignment affect behavior? |
+| Economics | What is the sourced component / module cost and integration burden? |
 
----
+## 8. Evidence Rules
 
-# Industry Trends (2024–2026)
-
-- **RGB camera becoming standard on $500+**: Obstacle recognition + video calls + remote monitoring
-- **Pet waste detection as flagship feature**: AI models specifically trained for this high-stakes scenario
-- **dToF replacing IR bumper**: Solid-state depth sensing for proactive (not reactive) avoidance
-- **Sensor miniaturization**: Fewer external bumps — sensors integrated into body/bumper
-- **Privacy-focused on-device AI**: Camera processing entirely on-device; no cloud upload
-- **Multi-spectral cliff sensors**: Dual-wavelength IR to handle dark floor false positives
+For numerical performance, adoption, cost, and product-specific claims, record the exact source, date, model/revision, software version, test conditions, sample size, and confidence. Prefer controlled independent testing for detection-rate claims. Manufacturer feature descriptions are not equivalent to independent performance measurements. If no comparable evidence exists, write `Unknown / 未公开`.

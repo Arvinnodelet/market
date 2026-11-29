@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Explain how toolpath commands become coordinated motor motion, and how planning, resonance compensation and feedback affect speed and print quality.
+Explain the real-time execution path from planned motion to motor commands, including timing, feedback, and motion-control behavior. This module focuses on the control pipeline and runtime behavior; architecture, belts, rails, moving mass, and mechanical stiffness belong primarily in `motion-system.md`. Algorithm definitions and cross-subsystem calibration methods belong in `algorithms.md` and `calibration-algorithms.md`.
 
 ## Control Chain
 

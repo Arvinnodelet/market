@@ -1,119 +1,100 @@
-# Mapping & Software Knowledge Base
+# Robot Vacuum Mapping and Software Knowledge
 
 ## Purpose
 
-Evaluate the software stack that converts sensor data into cleaning behavior — SLAM algorithms, map representation, room management, app UX, and smart home integration.
+Evaluate how sensor measurements and state estimates become maps, room/zone structures, cleaning plans, user controls, and recovery behavior.
 
----
+This module focuses on map representation, map lifecycle, room management, app/cloud behavior, and user workflow. Sensor physics and localization algorithms belong primarily in `navigation.md`.
 
-# Map Representation
+This is a framework, not a verified benchmark database. Do not use generic map-accuracy ranges, mapping-time tiers, or performance labels without exact model-specific tests and sources.
 
-## Map Types
+## 1. Map Representation
 
-| Type | Data | Storage | Best For |
-|---|---|---|---|
-| **2D Grid Map** | Occupancy grid (occupied/free/unknown) | Small (KB) | Budget, simple navigation |
-| **2.5D Map** | Grid + height estimates | Medium (MB) | Mid-range, basic obstacle |
-| **3D Point Cloud** | Full 3D coordinates + colors | Large (tens of MB) | Premium, semantic mapping |
-| **Semantic Map** | Object-labeled 3D (chair, table, sofa, carpet) | Large | Flagship, smart home |
+Possible representations include:
+- 2D occupancy grids
+- 2D feature / landmark maps
+- Topological maps
+- 2.5D representations with height or surface attributes
+- 3D point clouds or depth maps
+- Semantic maps with object or room labels
 
----
+A product may combine several representations internally. Do not infer its internal map format from the user-visible app display.
 
-# SLAM Quality Assessment
+## 2. Map Quality
 
-| Metric | What to Assess | Entry | Mid | Premium |
-|---|---|---|---|---|
-| **Map Accuracy** | Wall deviation from actual | ±10–15 cm | ±5–10 cm | ±2–5 cm |
-| **Loop Closure** | Returning to start position error | ±15–20 cm | ±5–10 cm | ±1–3 cm |
-| **First Map Speed** | Time to map 100m² | 8–15 min | 3–8 min | 1–3 min |
-| **Dynamic Environment** | Handles furniture moved mid-clean | Poor | Good | Excellent |
-| **Dark Room Mapping** | Accuracy in 0 lux | Fail (vSLAM) / Good (LDS) | Good | Excellent |
+Evaluate:
+- Geometric accuracy against a measured floor plan
+- Completeness and missed regions
+- Loop-closure consistency
+- Map stability across repeated runs
+- Dynamic obstacle and furniture-change handling
+- Multi-floor identification and map switching
+- Recovery after localization loss
+- Map update and rollback behavior
 
----
+For quantitative comparison, define reference geometry, measurement method, test area, floor plan, robot starting pose, number of runs, firmware version, and uncertainty.
 
-# Room & Zone Management
+## 3. Room and Zone Management
 
-## Features by Tier
+Evaluate whether the user can:
+- Segment and merge rooms
+- Rename rooms
+- Define no-go zones and no-mop zones
+- Set room-specific cleaning order and intensity
+- Schedule by room or zone
+- Save multiple floor maps
+- Edit boundaries and recover from mapping errors
 
-| Feature | Budget (<$300) | Mid ($300–700) | Premium ($700+) |
-|---|---|---|---|
-| **Room Segmentation** | Manual only | Auto + manual | AI auto-segmentation |
-| **Room Naming** | None or manual | Manual | AI recognition (kitchen/living/bedroom) |
-| **Zone Cleaning** | None | Manual draw | Voice + app |
-| **No-Go Zones** | None | Manual draw | AI-learned |
-| **Pin & Go** | None | Yes | Yes |
-| **Multi-Floor** | None | 2–3 floors | 5+ floors, auto-floor detection |
+Feature availability may vary by model, region, app version, and subscription. Verify the exact configuration.
 
----
+## 4. Cleaning Plan and Map Interaction
 
-# Cleaning Algorithms
+Trace:
 
-| Algorithm | Description | Best For |
-|---|---|---|
-| **Random Bounce** | Robot moves in straight lines, bounces off obstacles randomly | Legacy / ultra-budget |
-| **Grid/Zigzag** | Systematic parallel lines | Standard cleaning |
-| **Edge + Grid** | Perimeters first, then fill interior | Most robots |
-| **Room-by-Room** | Complete one room before moving to next | Efficiency, battery life |
-| **Deep Clean Zones** | User-defined areas with extra passes or max suction | High-traffic areas |
-| **Auto-Adaptive** | Algorithm adjusts pattern based on room shape and detected dirt | Premium AI-driven |
+```text
+User Settings / Schedule
+        ↓
+Room / Zone Task
+        ↓
+Map + Robot State
+        ↓
+Coverage Planner
+        ↓
+Navigation / Motion Controller
+        ↓
+Observed Coverage + Recovery
+        ↓
+Map / Task Status Update
+```
 
----
+Separate map visualization from the actual planner. A visually detailed app map does not prove higher navigation accuracy or more efficient coverage.
 
-# App & Smart Home Integration
+## 5. App, Cloud, and Smart-Home Integration
 
-## App Quality Assessment
+Evaluate:
+- Local versus cloud task execution
+- Offline functionality
+- Remote control and notifications
+- Voice-assistant and smart-home integrations
+- Multi-user access and permissions
+- OTA update behavior
+- Data retention and privacy controls
+- Account, region, and subscription dependencies
 
-| Dimension | What to Evaluate |
-|---|---|
-| **Map Interaction** | Pinch-to-zoom, rotate, 3D view, room tap to clean |
-| **Scheduling** | Per-room schedules, time-of-day, day-of-week, vacation mode |
-| **Real-Time Status** | Position, battery, cleaning time, area covered, water level |
-| **Consumable Tracking** | Filter life, brush life, sensor cleaning reminders |
-| **Remote Control** | Manual drive, video call, voice intercom, live camera view |
-| **Firmware Updates** | OTA frequency, changelog quality, rollback capability |
+Do not assume a cloud feature is required for basic cleaning unless product behavior or documentation confirms it.
 
-## Smart Home Integration
+## 6. Software Reliability
 
-| Ecosystem | Integration Depth | Examples |
-|---|---|---|
-| **Alexa** | Voice clean, pause, dock, room commands | Universal |
-| **Google Home** | Voice clean, pause, dock | Universal |
-| **Apple HomeKit** | Siri voice control | Select models (Roborock S8 MaxV) |
-| **Xiaomi Mi Home** | Full native ecosystem | Xiaomi/Roborock/Dreame |
-| **Matter** | Emerging standard | Limited adoption so far |
+Test:
+- Map corruption and recovery
+- App/firmware compatibility
+- Interrupted updates
+- Network loss during a task
+- Power loss and task resumption
+- Multi-floor switching errors
+- Stale map synchronization
+- Remote command latency and failure reporting
 
----
+## 7. Evidence Rules
 
-# Data Privacy & Security
-
-| Aspect | What to Assess | Red Flags |
-|---|---|---|
-| **Camera Data** | On-device vs cloud processing | Cloud upload of home images |
-| **Map Storage** | Local vs cloud | No local-only option |
-| **Account Security** | 2FA, login methods | SMS-only verification |
-| **Data Sharing** | Third-party data access | Unclear privacy policy |
-| **Video Call** | End-to-end encryption | No encryption stated |
-
----
-
-# Evaluation Matrix
-
-| Software Dimension | Performance Impact | UX Impact | Development Complexity | Competitive Moat |
-|---|---|---|---|---|
-| **SLAM Algorithm** | 🔴 Critical | 🟡 Medium | Very High | 🔴 Strong moat |
-| **Map Quality** | 🟠 High | 🟠 High | High | 🟠 Good moat |
-| **AI Object Recognition** | 🟡 Medium | 🔴 Critical | Very High | 🔴 Strong moat |
-| **App UX** | 🟢 None | 🔴 Critical | Medium | 🟡 Modest moat |
-| **Smart Home Integration** | 🟢 None | 🟡 Medium | Low | 🟢 No moat |
-| **OTA Updates** | 🟡 Medium | 🟡 Medium | Medium | 🟡 Modest moat |
-
----
-
-# Industry Trends (2024–2026)
-
-- **AI-based semantic mapping**: Object-level maps — "clean around the dining table" vs "clean the dining room"
-- **Foundation models for home understanding**: Vision-language models identifying household objects
-- **Matter protocol adoption**: Cross-platform smart home standard for robot vacuums
-- **Privacy as premium differentiator**: On-device AI vs cloud-dependent; local map storage
-- **Subscription models emerging**: iRobot Genius, advanced AI features with monthly fee
-- **Open API for developers**: Roborock's HomeAssistant integration leads community ecosystem
+For each product-specific feature or performance value, record exact model, region, app version, firmware version, source URL, publication/access date, and test conditions. Distinguish UI features, documented software behavior, and independently measured navigation outcomes. Unsupported numerical ranges should be marked `Unknown / 未公开`.

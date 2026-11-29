@@ -2,26 +2,26 @@
 
 ## 1. System Model
 
+Repository-level `CLAUDE.md` is the authoritative governance layer for report metadata, SemVer, claim labels, confidence, citations, naming, and scoring. `SKILL.md` applies these rules to the research workflow; architecture and templates must remain consistent with them.
+
 ```text
-User Question
+User Request
      ↓
-SKILL.md — orchestration
+SKILL.md — scope, routing, and depth selection
      ↓
-Research Type + Domain Detection
+Research Type + Domain + Quick / Standard / Deep
      ↓
-Frameworks — how to investigate
+Relevant Frameworks + Domain + Knowledge + Playbooks
+     ↕
+Evidence Management — capture, verify, trace, and update throughout
      ↓
-Domains — what matters technically
+Analysis Models + Evaluation
      ↓
-Evidence — how reliable the claims are
+Templates — when a structured deliverable is needed
      ↓
-Playbooks — how to execute recurring deep dives
+Report / Focused Answer
      ↓
-Research + Analysis + Evaluation
-     ↓
-Templates — how to structure output
-     ↓
-Report
+Quality Audit
 ```
 
 Reference reports are optional side inputs used only for output-style and depth calibration.
@@ -33,6 +33,7 @@ Reference reports are optional side inputs used only for output-style and depth 
 | SKILL | How should the agent operate? | routing, workflow, quality gates |
 | Frameworks | What should be investigated and how should it be evaluated? | company, product, technology, market, competition, ecosystem, financial |
 | Domains | What is technically important in this category? | taxonomy, workflow, technology model, subsystems, software, algorithms, sensors, electronics, materials, reliability |
+| Knowledge | What reusable technical claims and mechanisms are currently understood? | principles, parameters, implementation patterns, failure modes, provenance, applicability, uncertainty |
 | Evidence | Why should this claim be trusted? | source hierarchy, confidence, fact/inference rules |
 | Playbooks | How should a recurring task be executed? | teardown, BOM, competitor comparison, launch, roadmap, supply chain, cost |
 | Templates | How should the result be presented? | company, product, technology, market, competition, ecosystem, financial |
@@ -76,7 +77,11 @@ Continuous refinement
 ```
 
 - **Scaffold**: routing entry exists, but technical model and knowledge coverage are incomplete.
-- **Active**: sufficient Domain Model + Technology Model + core Knowledge coverage exists for production research.
+- **Developing**: core scope or technical model is being established; coverage is partial.
+- **Active**: sufficient Domain Model + Technology Model + useful core Knowledge coverage exists for routine research.
+- **Validated**: key models and reusable claims have been reviewed against reliable sources and, where applicable, practical or technical evidence.
+
+A lifecycle status describes the maturity of the research assets, not the truth of every claim they contain.
 
 ### Responsibilities inside a Domain
 
@@ -110,8 +115,10 @@ The Domain technology model is not a second evaluation framework. It defines the
 ### Financial question
 `financial.md + company.md + relevant evidence + financial-report.md`
 
+Financial is a Company research subtype for report metadata: use `Company` as the metadata category and identify `Financial Analysis` as the subtype.
+
 ### Competitor question
-`competition.md + relevant Domain knowledge + competitor-comparison.md + competition-report.md`
+`competition.md + relevant Domain knowledge + competition-report.md`
 
 ### Teardown question
 `product.md + Domain knowledge + teardown-analysis.md`
@@ -124,17 +131,22 @@ The Domain technology model is not a second evaluation framework. It defines the
 
 ## 5. Evidence Flow
 
+Use the mandatory claim labels `[Fact]`, `[Inference]`, and `[Speculation]` defined in `CLAUDE.md`. Verified, Reported, Estimate, Assessment, and Unknown are supplementary descriptors only. Material conclusions carry High / Medium / Low confidence. Report citations are grouped by source class and the report ends with `## Sources`.
+
+Evidence is not a single sequential stage. It is maintained throughout discovery, verification, analysis, drafting, and review.
+
 ```text
-Source
-  ↓
-Evidence
-  ↓
-Fact / Verified / Reported
-  ↓
-Inference / Estimate
-  ↓
-Assessment
+Discover source → Capture metadata → Verify claim support
+       ↑                                ↓
+       └── Re-check / update ← Analyze and draft
+                                        ↓
+                          [Fact] / [Inference] / [Speculation]
+                         Verified / Reported / Estimate / Assessment / Unknown
+                                        ↓
+                              Quality audit
 ```
+
+For reusable Knowledge, preserve source URL or document, publisher/type, publication or access date, applicability (model/revision/region/conditions), evidence label, confidence, and limitations where practical. Repeated copies of one source are not independent corroboration.
 
 No silent upgrades are allowed:
 
@@ -182,9 +194,30 @@ Domain Knowledge Update
 Future Research
 ```
 
-Only stable and sufficiently verified information should be promoted into long-term Domain knowledge. Temporary prices, promotions and unverified speculation should remain research evidence rather than permanent knowledge.
+Promote durable, reusable information into Domain Knowledge only with provenance and an explicit evidence label. Temporary prices, promotions, volatile availability, and unverified speculation should remain dated research evidence rather than permanent knowledge. Re-check applicability before reusing a claim for another model, hardware revision, firmware version, region, or operating condition. Mark superseded claims rather than leaving conflicting statements unexplained.
 
-## 8. Design Principle
+## 8. Research Depth
+
+| Mode | Purpose | Loading behavior |
+|---|---|---|
+| Quick | Focused question or initial orientation | Load only directly relevant materials; concise answer; no forced report template. |
+| Standard | Bounded product, company, or technology analysis | Load relevant Framework, Domain model, key Knowledge modules, and Evidence guidance. |
+| Deep | Strategic study, flagship product, teardown, market study, or explicit deep research | Load relevant Analysis models, Playbooks, Frameworks, Domain materials, Evidence guidance, and Templates. |
+
+Use the lightest mode that satisfies the request. Do not equate depth with word count.
+
+## 9. Governance Boundary
+
+| Artifact | Governance relationship |
+|---|---|
+| Repository `CLAUDE.md` | Sole authoritative source for report metadata, SemVer, naming, claim labels, confidence, source hierarchy, citation format, and scoring requirements |
+| `SKILL.md` | Executes the governance rules during research; may add workflow detail but may not redefine them |
+| `Templates/` | Implements the mandatory metadata and closing Sources section, and provides scoring slots where evaluation is relevant |
+| `Evidence/` | Provides operational evidence handling consistent with the mandatory core labels and confidence scale |
+
+Financial research is a subtype of Company research for report metadata; use `Company` as the metadata category and identify Financial Analysis as the subtype.
+
+## 10. Design Principle
 
 The system standardizes **how research is performed**, not the exact content of every industry.
 

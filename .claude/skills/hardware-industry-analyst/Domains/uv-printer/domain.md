@@ -3,6 +3,8 @@
 ## Metadata
 
 - **domain_id**: `uv-printer`
+- **status**: Developing
+- **status_note**: Technical architecture and subsystem coverage exist; product-specific parameters, ink/printhead compatibility, and performance claims require source-level validation.
 - **name_zh**: UV 打印机
 - **name_en**: UV Printer
 - **category**: Digital Printing / Fabrication Tool
