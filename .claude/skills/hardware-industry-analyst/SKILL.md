@@ -220,25 +220,21 @@ Use it for:
 
 Do not inherit its facts, conclusions, market data, cost data, or technical judgments without re-verification.
 
-### Step 6 — Build Evidence Base
+### Step 6 — Build and Maintain Evidence Base
 
-Evidence priority:
+Evidence management is continuous across discovery, verification, analysis, drafting, and final review. Capture source metadata when evidence is found; verify that the source supports the exact claim; preserve the claim-to-source link; and re-check material claims before publication.
 
-```text
-Official explicit evidence
-      ↓
-Multiple reliable sources
-      ↓
-Credible third-party evidence
-      ↓
-Engineering inference
-      ↓
-Estimate / calculation
-      ↓
-Unknown
-```
+Prefer:
+1. Primary sources for specifications, architecture, manuals, regulatory status, and official product information.
+2. Independent tests, technical papers, and multiple reliable sources for performance and disputed claims.
+3. Credible third-party reporting for context where primary evidence is unavailable.
+4. Engineering inference and estimates only when assumptions and calculation methods are explicit.
 
-Important architecture, sensors, materials, performance, price, launch date, cost, and financial claims require appropriate evidence quality.
+For material claims, record the exact source URL/document, publisher or source type, publication/access date, applicable model/revision/region/conditions, evidence label, confidence, and limitations where practical.
+
+Repeated copies of the same original source are not independent corroboration. If evidence is absent, conflicting, or not comparable, preserve that uncertainty and use `Unknown / 未公开` rather than unsupported precision.
+
+Architecture, sensors, materials, performance, price, launch date, cost, and financial claims require evidence quality appropriate to their impact.
 
 ### Step 7 — Build System Model
 
