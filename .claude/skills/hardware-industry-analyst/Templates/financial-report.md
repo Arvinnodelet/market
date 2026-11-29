@@ -1,3 +1,22 @@
+> **版本**：V<major>.<minor>.<patch>
+>
+> **更新日期**：YYYY-MM-DD
+>
+> **报告日期**：YYYY-MM-DD
+>
+> **作者**：Claude Code + 3D Printing Industry Analyst
+>
+> **研究类别**：Company / Product / Technology / Competition / Market
+>
+> **置信度**：High / Medium / Low
+>
+> **数据来源**：Official Website / Industry Media / Community
+>
+> **Change List**
+>
+> | Version | Date | Change Description |
+> |---------|------|-------------------|
+
 # Financial Report Template
 
 ## 1. Financial Overview
@@ -77,6 +96,10 @@ Explain how product pricing, BOM, channel structure, ecosystem, consumables, ser
 - Capital efficiency:
 - Business model strength:
 - Key uncertainties:
+
+## Scoring Matrix (when applicable)
+
+Use a 1–5 scale only after defining dimensions, criteria, benchmark, and evidence. Generic anchors: 1 = materially below benchmark; 2 = below benchmark; 3 = meets benchmark; 4 = better than benchmark; 5 = significantly exceeds benchmark. Use `N/A` when not applicable and `Unknown` when evidence is insufficient. Explain every score and disclose weights and aggregation if an overall score is calculated. Do not force scoring when evidence is inadequate.
 
 ## Sources
 
