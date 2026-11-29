@@ -127,14 +127,14 @@ Ask why a competitor cannot simply reproduce the visible feature.
 
 | Domain ID | 中文名 | English | Status |
 |---|---|---|---|
-| `fdm-3d-printer` | 桌面 FDM 3D 打印机 | Desktop FDM 3D Printer | Active |
-| `robot-vacuum` | 扫地机器人 | Robot Vacuum | Active |
-| `uv-printer` | UV 打印机 | UV Printer | Active |
+| `fdm-3d-printer` | 桌面 FDM 3D 打印机 | Desktop FDM 3D Printer | Developing |
+| `robot-vacuum` | 扫地机器人 | Robot Vacuum | Developing |
+| `uv-printer` | UV 打印机 | UV Printer | Developing |
 | `laser-engraver` | 激光雕刻机 | Laser Engraver | Scaffold |
 | `pool-robot` | 泳池清洁机器人 | Pool Robot | Scaffold |
 | `lawn-mower` | 割草机器人 | Robot Lawn Mower | Scaffold |
 
-**Active** means the domain has a usable domain model and knowledge layer. **Scaffold** means routing exists but the technical model should be expanded before assuming parity with Active domains.
+**Scaffold** means routing or initial scope exists but core technical models are incomplete. **Developing** means useful domain and knowledge modules exist, but material claims, coverage, or provenance still need systematic validation. **Active** means the domain supports routine research with a maintained model and core Knowledge; it does not imply every claim is verified. **Validated** means key reusable claims and models have been reviewed against reliable sources and, where applicable, practical evidence. Status describes research-asset maturity, not universal factual correctness.
 
 For a new hardware category, create `Domains/<domain>/` rather than creating another specialized Skill. Minimum content is `domain.md`; add `technology-model.md` and `knowledge/` as reusable knowledge accumulates.
 
