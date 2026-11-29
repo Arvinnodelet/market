@@ -548,19 +548,35 @@ Use flexible horizons when the technology cycle does not fit these ranges.
 
 ---
 
-## 12. Evidence Labels
+## 12. Evidence Labels and Governance Alignment
 
-Use consistently:
+The repository-level `CLAUDE.md` is the single source of truth for report governance. This Skill operationalizes those rules and must not create a competing label, metadata, versioning, citation, or scoring standard.
 
-- **Fact** — source explicitly states it.
-- **Verified** — independently confirmed by multiple reliable sources.
-- **Reported** — credible third party reports it, but independent confirmation is limited.
-- **Inference** — derived from evidence and engineering reasoning.
-- **Estimate** — calculated or benchmarked approximation.
-- **Assessment** — analyst judgment based on evidence.
-- **Unknown** — insufficient evidence.
+Use the three mandatory claim labels from `CLAUDE.md` whenever the nature of a material claim needs to be made explicit:
 
-When confidence matters, explicitly state confidence and assumptions.
+- **[Fact]** — directly stated or directly observed and supported by an identifiable source. A third-party statement remains a reported claim unless independently confirmed.
+- **[Inference]** — a reasoned conclusion derived from facts, engineering principles, measurements, or comparisons. State the reasoning and assumptions.
+- **[Speculation]** — an unverified hypothesis or prediction. State why it is speculative and do not present it as an established fact.
+
+The following are supplementary evidence-status descriptors, not replacements for the three core labels:
+
+| Supplementary descriptor | Meaning | Relationship to core label |
+|---|---|---|
+| Verified | Independently corroborated by multiple reliable sources or appropriate practical evidence | Usually `[Fact]` with verification status |
+| Reported | Credible third-party statement not independently confirmed | Usually `[Fact]` with reported status; attribute the reporting source and do not imply confirmation |
+| Estimate | Quantitative approximation derived from stated inputs and method | Usually `[Inference]`; identify assumptions and calculation |
+| Assessment | Analyst judgment based on stated evidence and criteria | Usually `[Inference]`; expose the evaluation basis |
+| Unknown | Evidence is absent, conflicting, or insufficient | Use `Unknown / 未公开`; do not force a core label |
+
+Examples:
+- `[Fact] [Verified]` Official specifications are corroborated by an independent teardown.
+- `[Fact] [Reported]` An industry publication reports a supplier relationship; no primary confirmation was found.
+- `[Inference] [Estimate]` Estimated BOM cost based on identified components and stated pricing assumptions.
+- `[Inference] [Assessment]` The architecture appears easier to service because the replaceable module is independently accessible.
+- `[Speculation]` The company may extend the platform to another category.
+- `Unknown / 未公开` The controller model cannot be established from available evidence.
+
+For material conclusions, state confidence as High / Medium / Low and identify key assumptions and unresolved uncertainty.
 
 ---
 
@@ -611,7 +627,7 @@ Market boundary → player map → product matrix → architecture/technology ro
 Market definition → segmentation → scale → demand → users → channels → regions → competition → technology → supply chain → economics → scenarios → strategic implications
 
 ### Financial
-Revenue → growth → margin → operating expenses → cash flow → cost structure → unit economics → valuation/funding → capital efficiency → operational drivers → strategic relationship → risks
+Financial is a research subtype, not an additional metadata category. Set metadata **研究类别** to **Company** and identify **Financial Analysis** as the report's subtype in the title or scope. Structure: revenue → growth → margin → operating expenses → cash flow → cost structure → unit economics → valuation/funding → capital efficiency → operational drivers → strategic relationship → risks
 
 ---
 
@@ -674,7 +690,7 @@ Operational rules:
 - Use the exact author string and metadata labels in the template.
 - Choose the primary research category from Company / Product / Technology / Competition / Market. Explain any secondary scope in the report body.
 - List only data-source classes actually used; include multiple classes when applicable.
-- Set report-level confidence according to the material conclusions and evidence quality. Continue to label individual claims as Fact, Verified, Reported, Inference, Estimate, Assessment, or Unknown as appropriate.
+- Set report-level confidence according to the material conclusions and evidence quality. Label material claims with the mandatory [Fact], [Inference], or [Speculation] tags from CLAUDE.md; supplementary descriptors such as Verified, Reported, Estimate, Assessment, and Unknown may be added but must not replace the core tags.
 - Do not fabricate metadata. When unavailable, write `Unknown / 未知`.
 
 ## 17. Output Rules
@@ -695,17 +711,57 @@ Operational rules:
 
 ### Source format
 
+Every formal report must end with `## Sources`. Group sources by source class; never combine official sources and community sources in one group. Include identifiable titles, exact URLs, and publication or access dates where available. Include only sources actually consulted. Example:
+
 ```markdown
 ## Sources
-- [Source description](URL)
-- [Source description](URL)
+
+### Official Sources
+- [Official product manual](URL) — Published: YYYY-MM-DD
+
+### Regulatory / Standards
+- [Certification record](URL) — Accessed: YYYY-MM-DD
+
+### Industry Media
+- [Independent test](URL) — Published: YYYY-MM-DD
+
+### Community
+- [User discussion](URL) — Accessed: YYYY-MM-DD
 ```
+
+Follow the source hierarchy and citation requirements in repository-level `CLAUDE.md`.
 
 ---
 
 ## 18. Evaluation Model
 
 Separate research from final assessment.
+
+### Mandatory scoring rules
+
+When a technology-focused report or comparative evaluation uses numerical scores, follow the scoring governance in repository-level `CLAUDE.md`:
+
+- Use a 1–5 scale only after defining the dimension, observable criteria, and evidence basis.
+- Define criteria before assigning scores; do not reverse-engineer criteria to justify a preferred result.
+- Use the following generic anchors as a starting point, then make them measurable and domain-specific:
+
+| Score | Generic interpretation |
+|---:|---|
+| 1 | Materially below the relevant benchmark; major shortcomings |
+| 2 | Below benchmark; meaningful limitations |
+| 3 | Meets the stated benchmark or baseline |
+| 4 | Better than benchmark on the defined criteria |
+| 5 | Significantly exceeds benchmark with strong supporting evidence |
+| N/A | Dimension does not apply |
+| Unknown | Evidence is insufficient to score reliably |
+
+- Explain the benchmark and comparison conditions. Do not compare values measured under materially different conditions without qualification.
+- Attach evidence or explicit reasoning to each score. Avoid false precision.
+- If calculating an overall score, disclose weights, aggregation method, missing-value handling, and whether dimensions are equally weighted.
+- Do not force a score when evidence is insufficient; use `N/A` or `Unknown`.
+- A score is an assessment, not a fact. Mark the rationale as `[Inference]` where appropriate and state confidence for material conclusions.
+
+
 
 ### Technical
 Innovation, performance, reliability, complexity, scalability, manufacturability
