@@ -1,576 +1,150 @@
-# CLAUDE.md
+# CLAUDE.md — Hardware Research Repository
 
-This repository contains **3D printing industry research** — comprehensive analyses of consumer-grade desktop FDM 3D printer manufacturers, products, technologies, ecosystems, and market trends.
+## 1. Project Scope
 
-All deliverables are Markdown reports with structured versioning.
+This repository is a multi-domain hardware research workspace. It covers product architecture, engineering, technology, manufacturing, supply chains, ecosystems, competition, markets, and business models.
 
----
+Current research areas include (but are not limited to):
+- 3D printers and additive manufacturing
+- Pool-cleaning robots
+- Robot vacuums
+- UV printers
+- Laser engravers and laser systems
+- Robotic lawn mowers
+- Lidar, laser displacement sensors, and other sensing systems
 
-# Repository Structure
+Do not assume the repository is limited to 3D printing. Treat each project directory as an independent research context while reusing shared methods where appropriate.
 
-```text
-.
-├── reports/
-│   ├── companies/
-│   ├── products/
-│   ├── technologies/
-│   ├── ecosystems/
-│   ├── competitors/
-│   ├── market/
-│   ├── roadmaps/
-│   └── sources/
-│
-├── knowledge/
-│
-├── frameworks/
-│
-├── templates/
-│
-└── .claude/
-    └── skills/
-        └── 3d-printing-industry-analyst/
-            └── SKILL.md
-```
+## 2. Repository Layout
 
----
+The repository uses topic-oriented project directories at its root (for example, `00. Lidar/`, `01. 3D Printer/`, and other numbered or named folders). Do not create or assume a centralized `reports/`, `knowledge/`, `frameworks/`, or `templates/` tree unless that structure is explicitly introduced by a project-level decision.
 
-# Key Files
-
-| File                                                    | Role                              | Version |
-| ------------------------------------------------------- | --------------------------------- | ------- |
-| reports/companies/拓竹科技_BambuLab_产品报告_2026.md            | Bambu Lab flagship product report | V1.0.4  |
-| reports/technologies/拓竹科技_BambuLab_硬件与嵌入式软件技术报告_2026.md | Hardware & firmware deep dive     | V1.0.0  |
-| reports/companies/创想三维_Creality_产品报告_2026.md            | Creality product report           | V1.0.0  |
-| reports/competitors/Snapmaker_U1_技术分析报告_2026.md         | Competitive technical analysis    | —       |
-| reports/sources/消费级3D打印行业-浙商证券-20250802.pdf             | Industry equity research          | —       |
-| .claude/skills/3d-printing-industry-analyst/SKILL.md    | Domain analysis methodology       | V1.1.1  |
-
----
-
-# Rules
-
-## Versioning (SemVer)
-
-| Level | Trigger                              | Example         |
-| ----- | ------------------------------------ | --------------- |
-| Patch | Fix errors, add data, enrich content | V1.0.0 → V1.0.1 |
-| Minor | Add new report sections              | V1.0.1 → V1.1.0 |
-| Major | Structural reorganization or rewrite | V1.1.0 → V2.0.0 |
-
----
-
-## Report Metadata
-
-Every report must begin with:
-
-```markdown
-> **版本**：V<major>.<minor>.<patch>
->
-> **更新日期**：YYYY-MM-DD
->
-> **报告日期**：YYYY-MM-DD
->
-> **作者**：Claude Code + 3D Printing Industry Analyst
->
-> **研究类别**：Company / Product / Technology / Competition / Market
->
-> **置信度**：High / Medium / Low
->
-> **数据来源**：Official Website / Industry Media / Community
->
-> **Change List**
->
-> | Version | Date | Change Description |
-> |---------|------|-------------------|
-```
-
-Requirements:
-
-* Change log entries must be Chinese.
-* Newest entries appear first.
-* Versioning follows SemVer.
-
----
-
-## Naming Convention
-
-### File Names
+Shared research methodology is maintained here:
 
 ```text
-公司名_Brand_报告类型_年份.md
+.claude/
+└── skills/
+    └── hardware-industry-analyst/
+        ├── SKILL.md
+        ├── ARCHITECTURE.md
+        ├── Analysis/
+        ├── Domains/
+        ├── Evidence/
+        ├── Frameworks/
+        ├── Playbooks/
+        └── Templates/
 ```
 
-Examples:
+A project directory may contain its own `CLAUDE.md`. Such a file provides local instructions for that directory and its descendants. Local instructions may add project-specific requirements, but must not silently contradict repository-wide governance.
+
+## 3. Instruction Precedence
 
-```text
-拓竹科技_BambuLab_产品报告_2026.md
-创想三维_Creality_产品报告_2026.md
+When instructions conflict, apply this order:
+1. System and platform safety requirements.
+2. The closest applicable project-level `CLAUDE.md`.
+3. This repository-level `CLAUDE.md`.
+4. The shared `hardware-industry-analyst` Skill.
+5. General defaults.
+
+A local project file may narrow the scope, requirements, hardware assumptions, terminology, and deliverables for its project. It should not redefine shared research governance.
 
-```
-
----
-
-### Company Naming
-
-First mention:
-
-```text
-中文官方名称（English Name）
-```
-
-Example:
-
-```text
-拓竹科技（Bambu Lab）
-创想三维（Creality）
-```
-
-Subsequent references may use short forms.
-
----
-
-### Product Naming
-
-Always use official model names:
-
-```text
-X1 Carbon
-P1S
-A1 mini
-H2D
-K2 Plus
-SPARKX i7
-```
-
----
-
-# Report Repository
-
-All reports shall be stored under:
-
-```text
-reports/
-├── companies/
-├── products/
-├── technologies/
-├── ecosystems/
-├── competitors/
-├── market/
-├── roadmaps/
-└── sources/
-```
-
----
-
-## Directory Rules
-
-| Report Type        | Directory             |
-| ------------------ | --------------------- |
-| Company Report     | reports/companies/    |
-| Product Report     | reports/products/     |
-| Technology Report  | reports/technologies/ |
-| Ecosystem Report   | reports/ecosystems/   |
-| Competitor Report  | reports/competitors/  |
-| Market Report      | reports/market/       |
-| Roadmap Prediction | reports/roadmaps/     |
-
----
-
-## Reference Search Scope
-
-When searching benchmark reports:
-
-```text
-reports/**/*.md
-```
-
-Priority:
-
-1. Same report category
-2. Same company
-3. Same technology
-4. Same market segment
-
-Archived and backup folders should not be used unless explicitly requested.
-
----
-
-# Notation Standard
-
-## Build Volume
-
-```text
-180³
-```
-
-means:
-
-```text
-180 × 180 × 180 mm
-```
-
-Non-cubic:
-
-```text
-330 × 320 × 325 mm
-```
-
----
-
-## Product Lifecycle
-
-```text
-[EOL]
-†
-```
-
-End of Life.
-
-```text
-🆕
-```
-
-New products.
-
----
-
-## Callouts
-
-Warnings:
-
-```text
-> ⚠️
-```
-
-Insights:
-
-```text
-> 💡
-```
-
----
-
-## Currency
-
-Always specify:
-
-```text
-¥
-$
-€
-```
-
----
-
-# Research Quality Standard
-
-All reports must distinguish:
-
-## Fact
-
-Officially confirmed information.
-
-Sources:
-
-* Official websites
-* Official documentation
-* Regulatory filings
-* Official interviews
-
-Notation:
-
-```text
-[Fact]
-```
-
----
-
-## Engineering Inference
-
-Derived from:
-
-* Hardware teardown
-* Firmware analysis
-* Engineering reasoning
-* Industry comparison
-
-Notation:
-
-```text
-[Inference]
-```
-
----
-
-## Speculation
-
-Unverified future prediction.
-
-Notation:
-
-```text
-[Speculation]
-```
-
-Example:
-
-```text
-[Fact]
-H2D uses a dual-nozzle architecture.
-
-[Inference]
-Dual-nozzle architecture improves multi-material throughput.
-
-[Speculation]
-Bambu Lab may enter industrial additive manufacturing before 2028.
-```
-
----
-
-# Confidence Levels
-
-Every major conclusion should include a confidence assessment.
-
-| Level  | Meaning                           |
-| ------ | --------------------------------- |
-| High   | Officially confirmed              |
-| Medium | Supported by multiple sources     |
-| Low    | Primarily inferred or speculative |
-
-Example:
-
-```text
-Confidence: High
-```
-
----
-
-# Data Sources
-
-Priority order:
-
-1. Official Website
-2. Official Wiki
-3. Official Documentation
-4. Industry Media
-5. Community Forums
-6. Supply Chain Information
-7. Competitor Reviews
-
-Preferred sources:
-
-### Official
-
-* Company Website
-* Official Wiki
-* GitHub
-* Product Manuals
-
-### Industry Media
-
-* All3DP
-* Tom's Hardware
-* 3DPrint.com
-* Hackaday
-
-### Community
-
-* Reddit
-* Official Forums
-* Discord
-* StackExchange
-
----
-
-# Citation Standard
-
-Every report should end with:
-
-```markdown
-## Sources
-```
-
-Format:
-
-```text
-Official Website
-https://example.com
-
-Official Wiki
-https://wiki.example.com
-
-Industry Media
-https://example.com/article
-
-Community
-https://reddit.com/...
-```
-
-Group sources by category.
-
-Do not mix official and community sources.
-
----
-
-# Engineering Analysis Requirements
-
-Avoid specification summaries.
-
-Every technical analysis should discuss:
-
-1. Architecture Decisions
-2. Engineering Tradeoffs
-3. Reliability Risks
-4. Manufacturing Impact
-5. Supply Chain Impact
-6. Cost Implications
-
-Example:
-
-❌
-
-```text
-X1 Carbon uses CoreXY.
-```
-
-✅
-
-```text
-CoreXY reduces moving mass compared with Bedslinger architectures, enabling higher acceleration while increasing belt-routing complexity and assembly requirements.
-```
-
----
-
-# Report Scoring Matrix
-
-Technology-focused reports should include quantitative evaluation.
-
-Recommended scale:
-
-```text
-1–5
-```
-
-Example:
-
-| Dimension         | Score |
-| ----------------- | ----- |
-| Innovation        | 5     |
-| Reliability       | 4     |
-| Manufacturability | 4     |
-| Ecosystem         | 5     |
-| Cost Efficiency   | 3     |
-
-Overall Score:
-
-```text
-4.2 / 5
-```
-
----
-
-# ASCII Diagram Standard
-
-Preferred characters:
-
-```text
-│
-├
-└
-┌
-┐
-┘
-─
-╱
-╲
-═
-```
-
-Example:
-
-```text
-Camera
-  │
-  ▼
-ISP
-  │
-  ▼
-AI Processor
-  │
-  ▼
-Defect Detection
-  │
-  ▼
-User Notification
-```
-
-All diagrams should use:
-
-```text
-中文 + English
-```
-
-where appropriate.
-
----
-
-# Workflow
-
-## New Research
-
-1. Invoke `/3d-printing-industry-analyst`
-2. Load frameworks and knowledge modules
-3. Search benchmark reports under `reports/`
-4. Use WebSearch/WebFetch for latest information
-5. Generate report following repository standards
-6. Apply versioning, naming, citation, and confidence rules
-
----
-
-## Updating Existing Reports
-
-1. Increment version per SemVer
-2. Add Change List entry
-3. Preserve formatting consistency
-4. Update TOC if required
-5. Re-evaluate confidence level when conclusions change
-
----
-
-# Permissions
-
-WebSearch and approved research domains are pre-authorized through:
-
-```text
-.claude/settings.local.json
-```
-
-When additional domains are required, add them to:
-
-```json
-permissions.allow
-```
-
-after validation.
-
----
-
-# Relationship With Skill
-
-The repository defines:
-
-* Project governance
-* File organization
-* Versioning
-* Citation standards
-* Report formatting
-
-The Skill defines:
-
-* Analysis methodology
-* Technical frameworks
-* Knowledge modules
-* Evaluation logic
-* Report generation workflow
-
-Do not duplicate Skill logic inside this file.
+## 4. Skill Routing
+
+Use `/hardware-industry-analyst` for substantial research or analysis involving hardware products, companies, technologies, engineering architecture, competition, manufacturing, ecosystems, supply chains, markets, financials, or roadmaps.
+
+Examples include 3D printing, robot vacuums, pool robots, UV printers, laser engravers, lidar, laser displacement sensors, and robotic lawn mowers.
+
+Do not load the full research workflow for simple factual questions, command explanations, calculations, translations, or small edits. Answer those directly unless the user explicitly requests a structured research report.
+
+The Skill defines analytical methodology. This file defines repository governance and does not duplicate the Skill's detailed analysis models.
+
+## 5. Research and Evidence Rules
+
+- Separate sourced facts, third-party reports, engineering inferences, estimates, analyst assessments, and unknowns.
+- Attach a source to each material factual claim. A source must directly support the claim it is cited for.
+- Prefer primary sources for specifications, architecture, compliance, and official product status.
+- Use independent corroboration for disputed or strategically important claims.
+- Record the source date or access date when information can change, such as price, availability, firmware, product status, and market data.
+- Preserve conflicting evidence and explain the conflict; do not silently select the most convenient value.
+- Never invent specifications, costs, financial figures, test results, certifications, or company roadmaps.
+- Mark missing information as `Unknown / 未公开`.
+- Do not promote unverified claims into reusable Knowledge.
+
+The shared evidence rules are maintained in:
+- `.claude/skills/hardware-industry-analyst/Evidence/source-hierarchy.md`
+- `.claude/skills/hardware-industry-analyst/Evidence/fact-vs-inference.md`
+- `.claude/skills/hardware-industry-analyst/Evidence/confidence.md`
+
+## 6. Report Governance
+
+Use the report structure appropriate to the project and the requested deliverable. Do not force every project into one global folder structure or one universal report template.
+
+For substantial reports, include relevant metadata near the beginning:
+- Version, when the document is maintained as a versioned report
+- Last updated date
+- Research scope and target product/company
+- Research type
+- Evidence cutoff date, where relevant
+- Authoring method or analyst, when required by the project
+- Key assumptions and confidence/uncertainty
+
+Use semantic versioning only for maintained reports with an explicit version history:
+- Patch: correction, clarification, or evidence update without structural change.
+- Minor: additive sections or meaningful scope expansion.
+- Major: structural redesign or substantial rewrite.
+
+For versioned reports:
+- Keep the newest change-log entry first.
+- Write change descriptions in Chinese unless the project specifies another language.
+- Preserve prior conclusions when still valid; identify superseded conclusions rather than silently deleting important history.
+
+## 7. Naming, Units, and Terminology
+
+- Follow an existing project's naming convention before introducing a new one.
+- Prefer official company and product names. On first mention, use the official Chinese name and English name when both are known.
+- Use SI units by default. State the test condition and measurement definition for performance values.
+- Distinguish resolution, repeatability, accuracy, linearity, precision, and uncertainty; do not use them interchangeably.
+- For dimensions, use explicit units and multiplication signs, for example `330 × 320 × 325 mm`.
+- State currency and whether a value is tax-inclusive, estimated, list price, or transaction price when known.
+
+## 8. Engineering Analysis Standard
+
+Do not stop at specification lists. For important technologies and design choices, explain where evidence permits:
+1. The problem being solved.
+2. Architecture and operating mechanism.
+3. Key components, sensors, actuators, software, and control.
+4. Performance impact and test conditions.
+5. Engineering trade-offs and failure modes.
+6. Reliability, calibration, and service implications.
+7. Manufacturing, supply-chain, and cost implications.
+8. User value and competitive significance.
+
+Distinguish confirmed implementation from inferred architecture. A technically plausible explanation is not automatically a verified product fact.
+
+## 9. Web Research and Tools
+
+- Use current sources when the question depends on current product status, prices, firmware, market conditions, regulations, or company announcements.
+- Prefer official manuals, datasheets, regulatory records, repositories, and company publications for primary evidence.
+- Use community sources to discover issues and practical behavior, but label their evidence level.
+- Record exact URLs and relevant publication/access dates in reports.
+- Do not claim to have tested hardware or executed code unless that action was actually performed.
+
+## 10. File and Change Safety
+
+- Inspect the target directory and existing documents before creating, moving, or replacing files.
+- Preserve project-specific requirements and existing research unless the user explicitly asks to remove or rewrite them.
+- Avoid duplicate documents that differ only by naming or version.
+- Do not move project reports into a new centralized structure without an explicit migration plan.
+- When changing shared Skill files, check all referenced paths against the repository tree.
+- Prefer a focused change set and summarize changed files, validation performed, and known limitations.
+
+## 11. Local Project Instructions
+
+A nested `CLAUDE.md` applies to its own project directory and descendants. Keep it focused on:
+- Project objective and scope
+- Hardware/software baseline
+- Confirmed requirements and constraints
+- Project-specific terminology and assumptions
+- Deliverables and acceptance criteria
+
+Do not copy the entire shared research methodology into every project file.
