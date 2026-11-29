@@ -156,7 +156,19 @@ For a new hardware category, create `Domains/<domain>/` rather than creating ano
 
 ### Step 1 — Detect scope
 
-Identify domain, research type, time boundary, target company/product, comparison set, and user objective.
+Identify domain, research type, time boundary, target company/product, comparison set, user objective, and required research depth. Resolve ambiguity before making material assumptions.
+
+### Research depth
+
+Choose the lightest depth that satisfies the request:
+
+| Mode | Use when | Loading and output behavior |
+|---|---|---|
+| Quick | A focused question, small comparison, or initial orientation | Load only directly relevant Domain and Framework material. Give a concise answer, identify uncertainty, and cite key claims. Do not force a full report structure. |
+| Standard | A product/company/technology analysis or bounded research deliverable | Load the relevant Framework, Domain model, key Knowledge modules, and Evidence guidance. Cover architecture, mechanisms, trade-offs, and implications proportionately. |
+| Deep | A flagship product, strategic decision, major technical teardown, market/competitive study, or explicit deep-research request | Load relevant Analysis models, Playbooks, Frameworks, Domain materials, Evidence guidance, and Templates. Build a traceable evidence base and complete the quality audit. |
+
+Default to Quick for simple questions and Standard for substantive analysis. Use Deep only when the scope or user request justifies it. Research depth is not measured by word count.
 
 ### Step 2 — Load Framework
 
