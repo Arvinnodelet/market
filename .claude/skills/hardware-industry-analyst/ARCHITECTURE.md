@@ -115,8 +115,10 @@ The Domain technology model is not a second evaluation framework. It defines the
 ### Financial question
 `financial.md + company.md + relevant evidence + financial-report.md`
 
+Financial is a Company research subtype for report metadata: use `Company` as the metadata category and identify `Financial Analysis` as the subtype.
+
 ### Competitor question
-`competition.md + relevant Domain knowledge + competitor-comparison.md + competition-report.md`
+`competition.md + relevant Domain knowledge + competition-report.md`
 
 ### Teardown question
 `product.md + Domain knowledge + teardown-analysis.md`
